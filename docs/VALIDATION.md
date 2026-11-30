@@ -2,7 +2,7 @@
 
 The retained [native index](../evidence/native-portable/index.json) contains seven actual serial PostgreSQL experiments. Each ZIP preserves its exact native files and accepted manifest; each JSON receipt binds the durable ledger. The original publisher CSV is separately pinned. Native examples are execution evidence, not a simulated database.
 
-The final [local check record](../evidence/checks.json) records 26 current tests, 12 preserved tests, the TypeScript/Vite build and source formatting checks. Hosted browser harness syntax was checked locally; it was not executed against a local browser.
+The initial [local check record](../evidence/checks.json) records 26 current tests, 12 preserved tests, the TypeScript/Vite build and source formatting checks. Hosted browser harness syntax was checked locally; it was not executed against a local browser.
 
 ## Actual browser evidence
 
@@ -38,6 +38,6 @@ python scripts/verify_recovery.py --artifact evidence/native-portable/before_bul
 python scripts/qualify_native.py --workspace .runtime/new-drill
 ```
 
-The hosted workflow runs Windows/Linux temporary checks and actual Linux PostgreSQL cases. Its browser job records actual UI interactions in hosted Chromium; the script refuses local execution. Hosted success and recording links are reported only after that workflow has actually completed. Local screenshots are captured separately through the root browser review and retain their own provenance.
+The hosted workflow runs Windows/Linux temporary checks and actual Linux PostgreSQL cases. Its browser job records actual UI interactions in hosted Chromium; the script refuses local execution. The [first hosted run and retained recording](CI.md) passed both contracts and browser checks; native qualification passed before an artifact-upload permission failure. Four additional packaging tests exercise the bounded retention follow-up, including actual unprivileged Linux read denial. Local screenshots are captured separately through the root browser review and retain their own provenance.
 
 The [Linux permission follow-up](LINUX-PERMISSIONS.md) preserves earlier Windows/browser evidence and explains the later source-bound rerun.

@@ -146,14 +146,42 @@ def main():
             target = path.parent / link.split("#", 1)[0]
             if not target.exists():
                 raise ValueError("Broken documentation link: " + str(target))
+    hosted_members = 0
+    for listing in sorted((ROOT / "evidence/ci").glob("*/artifact-members.json")):
+        for artifact in json.loads(listing.read_bytes())["artifacts"]:
+            folder = listing.parent / artifact["artifact_name"]
+            expected = {item["file"] for item in artifact["members"]}
+            observed = {
+                path.relative_to(folder).as_posix()
+                for path in folder.rglob("*")
+                if path.is_file()
+            }
+            if observed != expected:
+                raise ValueError("Retained hosted artifact membership changed")
+            for item in artifact["members"]:
+                raw = (folder / item["file"]).read_bytes()
+                if len(raw) != item["bytes"] or digest(raw) != item["sha256"]:
+                    raise ValueError("Retained hosted artifact bytes changed")
+                hosted_members += 1
     inventory = {}
     for path in sorted(ROOT.rglob("*")):
         relative = path.relative_to(ROOT)
         if (
-            any(
-                part
-                in {".git", ".runtime", ".ruff_cache", "node_modules", "dist", "__pycache__", "data"}
-                for part in relative.parts
+            (
+                relative.parts[:2] != ("evidence", "ci")
+                and any(
+                    part
+                    in {
+                        ".git",
+                        ".runtime",
+                        ".ruff_cache",
+                        "node_modules",
+                        "dist",
+                        "__pycache__",
+                        "data",
+                    }
+                    for part in relative.parts
+                )
             )
             or not path.is_file()
             or relative.as_posix() == "evidence/inventory.json"
@@ -172,6 +200,7 @@ def main():
         "actual_browser_downloads": browser_proofs,
         "lifecycle_cases": 3,
         "screenshots": len(images),
+        "hosted_artifact_members": hosted_members,
         "files": inventory,
         "scope": "Exact file hashes, independent retained native replay, lifecycle method/case binding, font notices and current documentation links. Test execution and browser actions are recorded separately; inventory creation does not rerun native PostgreSQL or browser actions.",
     }
@@ -184,6 +213,7 @@ def main():
                 "files": len(inventory),
                 "native_cases": len(proofs),
                 "screenshots": len(images),
+                "hosted_artifact_members": hosted_members,
                 "method": current["id"],
             }
         )

@@ -39,18 +39,14 @@ jobs:
       - run: python scripts/seed_demo.py --workspace .runtime/ci-native
       - run: python scripts/retain_evidence.py --workspace .runtime/ci-native --output .runtime/ci-native-evidence
       - run: python scripts/qualify_native.py --workspace .runtime/ci-lifecycle
+      - run: python scripts/package_ci_evidence.py
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: actual-postgres-recovery
           include-hidden-files: true
-          path: |
-            .runtime/ci-native-evidence
-            .runtime/ci-native/staging/**/worker.log
-            .runtime/ci-native/staging/**/docker.log
-            .runtime/ci-native/staging/**/worker-result.json
-            .runtime/ci-lifecycle
-            .runtime/native-provider.json
+          path: .runtime/ci-upload
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

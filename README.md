@@ -6,6 +6,10 @@ The baseline is **11,489 real USGS catalog records from October 2026**. Local no
 
 ![Current native backup and named recovery timeline](docs/screenshots/portable-overview.jpg)
 
+## Recorded workflow
+
+[Watch the actual hosted browser workflow (MP4, 21.60 seconds)](evidence/ci/46351924911/browser-workflow.mp4). Hosted Chromium creates a real PostgreSQL capture and restore, inspects a record, and checks the phone and preserved layouts. The [original WebM](evidence/ci/46351924911/browser-recording-and-native-downloads/browser-evidence/video/9489c4d318125c0b368c2a490c830b20.webm), [frame/timing verification](evidence/ci/46351924911/video-conversion.json), exact downloaded artifacts and [CI status](docs/CI.md) are retained. This is automated browser execution, separate from the local screenshots below.
+
 ## Actual browser screenshots
 
 These are genuine local browser captures. The [capture manifest](docs/screenshots/manifest.json) records exact bytes, dimensions, source bindings and chronology; the [browser session](evidence/browser-session.json) records actual actions and downloads. Seven initial captures retain their original method before the [Linux permission follow-up](docs/LINUX-PERMISSIONS.md). Later captures use the corrected native method. The initial screenshots and their artifact receipts were not relabelled.
