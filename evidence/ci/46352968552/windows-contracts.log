@@ -1,0 +1,222 @@
+﻿2026-11-30T04:23:39.7457463Z Current runner version: '2.338.2'
+2026-11-30T04:23:39.7477906Z ##[group]Runner Image Provisioner
+2026-11-30T04:23:39.7478449Z Hosted Compute Agent
+2026-11-30T04:23:39.7478860Z Version: 20261111.635
+2026-11-30T04:23:39.7479243Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T04:23:39.7479675Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T04:23:39.7480050Z Worker ID: {f3a115e2-cbb5-4345-a063-212443f15828}
+2026-11-30T04:23:39.7480437Z Region: northcentralus
+2026-11-30T04:23:39.7480766Z Cloud: Azure
+2026-11-30T04:23:39.7481086Z ##[endgroup]
+2026-11-30T04:23:39.7481926Z ##[group]Operating System
+2026-11-30T04:23:39.7482292Z Microsoft Windows Server 2025
+2026-11-30T04:23:39.7482618Z 10.0.26100
+2026-11-30T04:23:39.7482970Z Datacenter
+2026-11-30T04:23:39.7483255Z ##[endgroup]
+2026-11-30T04:23:39.7483543Z ##[group]Runner Image
+2026-11-30T04:23:39.7483876Z Image: windows-2025-vs2026
+2026-11-30T04:23:39.7484208Z Version: 20261123.321.1
+2026-11-30T04:23:39.7485163Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-11-30T04:23:39.7486047Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-11-30T04:23:39.7486594Z ##[endgroup]
+2026-11-30T04:23:39.7487257Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T04:23:39.7488420Z Contents: read
+2026-11-30T04:23:39.7488774Z Metadata: read
+2026-11-30T04:23:39.7489078Z ##[endgroup]
+2026-11-30T04:23:39.7490979Z Secret source: Actions
+2026-11-30T04:23:39.7491470Z Cache mode: write
+2026-11-30T04:23:39.7491885Z Prepare workflow directory
+2026-11-30T04:23:39.7783109Z Prepare all required actions
+2026-11-30T04:23:39.7818167Z Getting action download info
+2026-11-30T04:23:39.9699086Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T04:23:40.0521882Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-30T04:23:40.1505141Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-11-30T04:23:40.3672150Z Complete job name: contracts (windows-latest)
+2026-11-30T04:23:40.4971639Z ##[group]Run actions/checkout@v4
+2026-11-30T04:23:40.4972478Z with:
+2026-11-30T04:23:40.4972731Z   repository: Michaelhoang8/snapshot-pantry
+2026-11-30T04:23:40.4975124Z   token: ***
+2026-11-30T04:23:40.4975349Z   ssh-strict: true
+2026-11-30T04:23:40.4975589Z   ssh-user: git
+2026-11-30T04:23:40.4975840Z   persist-credentials: true
+2026-11-30T04:23:40.4976125Z   clean: true
+2026-11-30T04:23:40.4976356Z   sparse-checkout-cone-mode: true
+2026-11-30T04:23:40.4976630Z   fetch-depth: 1
+2026-11-30T04:23:40.4976851Z   fetch-tags: false
+2026-11-30T04:23:40.4977079Z   show-progress: true
+2026-11-30T04:23:40.4977309Z   lfs: false
+2026-11-30T04:23:40.4977515Z   submodules: false
+2026-11-30T04:23:40.4977744Z   set-safe-directory: true
+2026-11-30T04:23:40.4978012Z   allow-unsafe-pr-checkout: false
+2026-11-30T04:23:40.4978409Z env:
+2026-11-30T04:23:40.4978612Z   PYTHONUTF8: 1
+2026-11-30T04:23:40.4978829Z ##[endgroup]
+2026-11-30T04:23:40.6096979Z Syncing repository: Michaelhoang8/snapshot-pantry
+2026-11-30T04:23:40.6098312Z ##[group]Getting Git version info
+2026-11-30T04:23:40.6098695Z Working directory is 'D:\a\snapshot-pantry\snapshot-pantry'
+2026-11-30T04:23:40.6566431Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T04:23:40.9354455Z git version 2.56.1.windows.1
+2026-11-30T04:23:40.9397176Z ##[endgroup]
+2026-11-30T04:23:40.9412499Z Temporarily overriding HOME='D:\a\_temp\008f2b77-055d-4e07-8ea5-fbd5035fe27c' before making global git config changes
+2026-11-30T04:23:40.9413360Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:23:40.9420211Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\snapshot-pantry\snapshot-pantry
+2026-11-30T04:23:41.0114594Z Deleting the contents of 'D:\a\snapshot-pantry\snapshot-pantry'
+2026-11-30T04:23:41.0119484Z ##[group]Initializing the repository
+2026-11-30T04:23:41.0126298Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\snapshot-pantry\snapshot-pantry
+2026-11-30T04:23:41.0719464Z Initialized empty Git repository in D:/a/snapshot-pantry/snapshot-pantry/.git/
+2026-11-30T04:23:41.0763041Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/Michaelhoang8/snapshot-pantry
+2026-11-30T04:23:41.1294721Z ##[endgroup]
+2026-11-30T04:23:41.1295381Z ##[group]Disabling automatic garbage collection
+2026-11-30T04:23:41.1302210Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-11-30T04:23:41.1577740Z ##[endgroup]
+2026-11-30T04:23:41.1578208Z ##[group]Setting up auth
+2026-11-30T04:23:41.1587153Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:23:41.1868451Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T04:23:42.3091009Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:23:42.3399065Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T04:23:42.7859360Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:23:42.8162815Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T04:23:43.2462036Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-11-30T04:23:43.2752743Z ##[endgroup]
+2026-11-30T04:23:43.2753165Z ##[group]Fetching the repository
+2026-11-30T04:23:43.2763156Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f032c68290e95bce46e00dff11db9e8b3e1e14ca:refs/remotes/origin/main
+2026-11-30T04:23:45.7194567Z From https://github.com/Michaelhoang8/snapshot-pantry
+2026-11-30T04:23:45.7195340Z  * [new ref]         f032c68290e95bce46e00dff11db9e8b3e1e14ca -> origin/main
+2026-11-30T04:23:45.7234447Z ##[endgroup]
+2026-11-30T04:23:45.7234943Z ##[group]Determining the checkout info
+2026-11-30T04:23:45.7236139Z ##[endgroup]
+2026-11-30T04:23:45.7243684Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-11-30T04:23:45.7672191Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-11-30T04:23:45.7962042Z ##[group]Checking out the ref
+2026-11-30T04:23:45.7970035Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-11-30T04:23:45.9776110Z Switched to a new branch 'main'
+2026-11-30T04:23:45.9824014Z branch 'main' set up to track 'origin/main'.
+2026-11-30T04:23:45.9926681Z ##[endgroup]
+2026-11-30T04:23:46.0311493Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-11-30T04:23:46.0597168Z f032c68290e95bce46e00dff11db9e8b3e1e14ca
+2026-11-30T04:23:46.1145436Z ##[group]Run actions/setup-python@v5
+2026-11-30T04:23:46.1145825Z with:
+2026-11-30T04:23:46.1146784Z   python-version: 3.13
+2026-11-30T04:23:46.1147149Z   check-latest: false
+2026-11-30T04:23:46.1150604Z   token: ***
+2026-11-30T04:23:46.1150731Z   update-environment: true
+2026-11-30T04:23:46.1151613Z   allow-prereleases: false
+2026-11-30T04:23:46.1151820Z   freethreaded: false
+2026-11-30T04:23:46.1152669Z env:
+2026-11-30T04:23:46.1152820Z   PYTHONUTF8: 1
+2026-11-30T04:23:46.1152999Z ##[endgroup]
+2026-11-30T04:23:46.2707529Z ##[group]Installed versions
+2026-11-30T04:23:46.2865786Z (node:3432) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T04:23:46.2866441Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T04:23:46.2866820Z Successfully set up CPython (3.13.17)
+2026-11-30T04:23:46.2867295Z ##[endgroup]
+2026-11-30T04:23:46.3143876Z ##[group]Run actions/setup-node@v4
+2026-11-30T04:23:46.3144112Z with:
+2026-11-30T04:23:46.3144233Z   node-version: 24
+2026-11-30T04:23:46.3144352Z   always-auth: false
+2026-11-30T04:23:46.3144470Z   check-latest: false
+2026-11-30T04:23:46.3146034Z   token: ***
+2026-11-30T04:23:46.3146149Z env:
+2026-11-30T04:23:46.3146255Z   PYTHONUTF8: 1
+2026-11-30T04:23:46.3146426Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-11-30T04:23:46.3146746Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-11-30T04:23:46.3147003Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-11-30T04:23:46.3147255Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-11-30T04:23:46.3147476Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-11-30T04:23:46.3147659Z ##[endgroup]
+2026-11-30T04:23:46.4521082Z Found in cache @ C:\hostedtoolcache\windows\node\24.22.3\x64
+2026-11-30T04:23:46.4527237Z (node:9200) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T04:23:46.4527695Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T04:23:46.4529762Z ##[group]Environment details
+2026-11-30T04:23:50.0746565Z node: v24.22.3
+2026-11-30T04:23:50.0746862Z npm: 11.19.1
+2026-11-30T04:23:50.0747058Z yarn: 1.22.22
+2026-11-30T04:23:50.0747835Z ##[endgroup]
+2026-11-30T04:23:50.0995426Z ##[group]Run python -m unittest discover -s tests -v
+2026-11-30T04:23:50.0995736Z [36;1mpython -m unittest discover -s tests -v[0m
+2026-11-30T04:23:50.1521796Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T04:23:50.1522060Z env:
+2026-11-30T04:23:50.1522186Z   PYTHONUTF8: 1
+2026-11-30T04:23:50.1522370Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-11-30T04:23:50.1522628Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-11-30T04:23:50.1522880Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-11-30T04:23:50.1523104Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-11-30T04:23:50.1523326Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-11-30T04:23:50.1523534Z ##[endgroup]
+2026-11-30T04:23:52.2995621Z test_absent_early_failure_outputs_are_recorded (test_ci_retention.RetentionTests.test_absent_early_failure_outputs_are_recorded) ... ok
+2026-11-30T04:23:52.2996488Z test_actual_unreadable_file_and_symlink_are_not_followed (test_ci_retention.RetentionTests.test_actual_unreadable_file_and_symlink_are_not_followed) ... skipped 'POSIX permission and symlink semantics'
+2026-11-30T04:23:52.3100076Z test_input_and_accepted_directories_are_explicitly_excluded (test_ci_retention.RetentionTests.test_input_and_accepted_directories_are_explicitly_excluded) ... ok
+2026-11-30T04:23:52.3220079Z test_read_failure_does_not_mask_proofs_or_change_originals (test_ci_retention.RetentionTests.test_read_failure_does_not_mask_proofs_or_change_originals) ... FAIL
+2026-11-30T04:23:52.3734551Z test_exact_artifact_bytes_and_request_binding (test_core.ArtifactAndOwnerTests.test_exact_artifact_bytes_and_request_binding) ... ok
+2026-11-30T04:23:52.3795313Z test_initialization_failure_explicitly_releases_lock (test_core.ArtifactAndOwnerTests.test_initialization_failure_explicitly_releases_lock) ... ok
+2026-11-30T04:23:52.4095028Z test_malformed_nested_manifest_fails_closed (test_core.ArtifactAndOwnerTests.test_malformed_nested_manifest_fails_closed) ... ok
+2026-11-30T04:23:52.8130567Z test_native_tar_rejects_alias_members_and_exact_member_budget (test_core.ArtifactAndOwnerTests.test_native_tar_rejects_alias_members_and_exact_member_budget) ... ok
+2026-11-30T04:23:52.8144403Z test_real_lifetime_lock_excludes_and_reacquires (test_core.ArtifactAndOwnerTests.test_real_lifetime_lock_excludes_and_reacquires) ... ok
+2026-11-30T04:23:53.3008984Z test_restart_reconciles_accepted_rename_before_terminal_commit (test_core.ArtifactAndOwnerTests.test_restart_reconciles_accepted_rename_before_terminal_commit) ... ok
+2026-11-30T04:23:53.3010162Z test_closed_json_unicode_numeric_and_field_contracts (test_core.ContractTests.test_closed_json_unicode_numeric_and_field_contracts) ... ok
+2026-11-30T04:23:53.4496369Z test_exact_full_catalog_types_and_half_open_counts (test_core.SourceTests.test_exact_full_catalog_types_and_half_open_counts) ... ok
+2026-11-30T04:23:53.7169778Z test_negative_and_empty_lexemes_survive_materialization (test_core.SourceTests.test_negative_and_empty_lexemes_survive_materialization) ... ok
+2026-11-30T04:23:53.9794298Z test_source_change_rejects_but_snapshot_never_reopens_changed_bytes (test_core.SourceTests.test_source_change_rejects_but_snapshot_never_reopens_changed_bytes) ... ok
+2026-11-30T04:23:54.0939970Z test_claim_token_cancel_fence_and_stale_revision (test_core.StoreTests.test_claim_token_cancel_fence_and_stale_revision) ... ok
+2026-11-30T04:23:54.2020548Z test_concurrent_idempotent_admission_and_conflicting_key (test_core.StoreTests.test_concurrent_idempotent_admission_and_conflicting_key) ... ok
+2026-11-30T04:23:57.3852469Z test_failed_begin_releases_connection (test_core.StoreTests.test_failed_begin_releases_connection) ... ok
+2026-11-30T04:23:57.5072873Z test_queue_cap_and_cancelled_slot_reuse (test_core.StoreTests.test_queue_cap_and_cancelled_slot_reuse) ... ok
+2026-11-30T04:23:57.5675980Z test_transaction_failure_rolls_back_job_and_event (test_core.StoreTests.test_transaction_failure_rolls_back_job_and_event) ... ok
+2026-11-30T04:23:58.6957363Z test_absolute_header_deadline_releases_all_admission_slots (test_http.HttpTests.test_absolute_header_deadline_releases_all_admission_slots) ... ok
+2026-11-30T04:23:59.7834507Z test_admission_idempotency_cancel_and_conflict_over_http (test_http.HttpTests.test_admission_idempotency_cancel_and_conflict_over_http) ... ok
+2026-11-30T04:24:00.5244646Z test_host_origin_strict_json_and_unavailable_provider (test_http.HttpTests.test_host_origin_strict_json_and_unavailable_provider) ... ok
+2026-11-30T04:24:01.2592146Z test_source_download_and_head_preserve_exact_bytes (test_http.HttpTests.test_source_download_and_head_preserve_exact_bytes) ... ok
+2026-11-30T04:24:02.3949536Z test_transformed_legacy_assets_are_routed_and_head_matches (test_http.HttpTests.test_transformed_legacy_assets_are_routed_and_head_matches) ... ok
+2026-11-30T04:24:03.8002248Z test_changed_native_point_receipt_rejects (test_oracle.OracleTests.test_changed_native_point_receipt_rejects) ... ok
+2026-11-30T04:24:04.9729594Z test_coherently_rehashed_source_field_change_rejects (test_oracle.OracleTests.test_coherently_rehashed_source_field_change_rejects) ... ok
+2026-11-30T04:24:06.4650664Z test_exact_retained_capture_and_target_restore_pass (test_oracle.OracleTests.test_exact_retained_capture_and_target_restore_pass) ... ok
+2026-11-30T04:24:07.0497428Z test_false_cleanup_confirmation_rejects (test_oracle.OracleTests.test_false_cleanup_confirmation_rejects) ... ok
+2026-11-30T04:24:07.6407939Z test_missing_method_inventory_cannot_bypass_source_binding (test_oracle.OracleTests.test_missing_method_inventory_cannot_bypass_source_binding) ... ok
+2026-11-30T04:24:09.0824267Z test_native_manifest_success_cannot_replace_checksum_evidence (test_oracle.OracleTests.test_native_manifest_success_cannot_replace_checksum_evidence) ... ok
+2026-11-30T04:24:09.0824855Z 
+2026-11-30T04:24:09.0825076Z ======================================================================
+2026-11-30T04:24:09.0825831Z FAIL: test_read_failure_does_not_mask_proofs_or_change_originals (test_ci_retention.RetentionTests.test_read_failure_does_not_mask_proofs_or_change_originals)
+2026-11-30T04:24:09.0826735Z ----------------------------------------------------------------------
+2026-11-30T04:24:09.0826988Z Traceback (most recent call last):
+2026-11-30T04:24:09.0827417Z   File "D:\a\snapshot-pantry\snapshot-pantry\tests\test_ci_retention.py", line 42, in test_read_failure_does_not_mask_proofs_or_change_originals
+2026-11-30T04:24:09.0827963Z     self.assertEqual(
+2026-11-30T04:24:09.0828137Z     ~~~~~~~~~~~~~~~~^
+2026-11-30T04:24:09.0828324Z         result["unreadable"],
+2026-11-30T04:24:09.0828512Z         ^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T04:24:09.0828698Z     ...<6 lines>...
+2026-11-30T04:24:09.0828865Z         ],
+2026-11-30T04:24:09.0829039Z         ^^
+2026-11-30T04:24:09.0829201Z     )
+2026-11-30T04:24:09.0829359Z     ^
+2026-11-30T04:24:09.0829784Z AssertionError: Lists differ: [] != [{'path': 'ci-lifecycle/hard-owner-loss/st[69 chars] 13}]
+2026-11-30T04:24:09.0830112Z 
+2026-11-30T04:24:09.0830256Z Second list contains 1 additional elements.
+2026-11-30T04:24:09.0830528Z First extra element 0:
+2026-11-30T04:24:09.0831053Z {'path': 'ci-lifecycle/hard-owner-loss/staging/test/output/primary.log', 'reason': 'PermissionError', 'errno': 13}
+2026-11-30T04:24:09.0831497Z 
+2026-11-30T04:24:09.0831570Z - []
+2026-11-30T04:24:09.0831726Z + [{'errno': 13,
+2026-11-30T04:24:09.0832073Z +   'path': 'ci-lifecycle/hard-owner-loss/staging/test/output/primary.log',
+2026-11-30T04:24:09.0832481Z +   'reason': 'PermissionError'}]
+2026-11-30T04:24:09.0832635Z 
+2026-11-30T04:24:09.0832822Z ----------------------------------------------------------------------
+2026-11-30T04:24:09.0833125Z Ran 30 tests in 16.799s
+2026-11-30T04:24:09.0833238Z 
+2026-11-30T04:24:09.0833354Z FAILED (failures=1, skipped=1)
+2026-11-30T04:24:09.1961707Z ##[error]Process completed with exit code 1.
+2026-11-30T04:24:09.2187650Z Post job cleanup.
+2026-11-30T04:24:09.3371279Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T04:24:09.3642579Z git version 2.56.1.windows.1
+2026-11-30T04:24:09.3705442Z Temporarily overriding HOME='D:\a\_temp\06242261-ec14-4545-ae10-4f2dc0ed883a' before making global git config changes
+2026-11-30T04:24:09.3706158Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:24:09.3713486Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\snapshot-pantry\snapshot-pantry
+2026-11-30T04:24:09.4020833Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:24:09.4359807Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T04:24:09.9103483Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:24:09.9353890Z http.https://github.com/.extraheader
+2026-11-30T04:24:09.9393663Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T04:24:09.9675856Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T04:24:10.4396037Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:24:10.4893188Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T04:24:10.9666800Z Cleaning up orphan processes
+2026-11-30T04:24:11.0071106Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

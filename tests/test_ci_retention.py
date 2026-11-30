@@ -29,7 +29,9 @@ class RetentionTests(unittest.TestCase):
 
     def test_read_failure_does_not_mask_proofs_or_change_originals(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            # Windows runner TEMP may use an alias; match the packager's
+            # canonical traversal so this fault injection actually executes.
+            root = Path(tmp).resolve()
             runtime, blocked = self.fixture(root)
             before = blocked.read_bytes()
 

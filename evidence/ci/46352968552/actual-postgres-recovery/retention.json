@@ -1,0 +1,774 @@
+{
+  "schema": "pantry-ci-retention/v1",
+  "files": [
+    {
+      "path": "ci-native-evidence/after_bulk_delete-none-verification.json",
+      "bytes": 913,
+      "sha256": "93ee59c69efa923050a2db98e03ff38fa05a9b896f0da7fade3a8fb35b391d4a"
+    },
+    {
+      "path": "ci-native-evidence/after_bulk_delete-none.json",
+      "bytes": 20182,
+      "sha256": "6f66e8b08b3f2a9fcad7f3a13034412c78c6a0858623fb95955cc75f6d20b0af"
+    },
+    {
+      "path": "ci-native-evidence/after_bulk_delete-none.zip",
+      "bytes": 882936,
+      "sha256": "5494ffea4db737240b6cd2d42f0acb19aba2e36c90dcf164537002d86116cfb6"
+    },
+    {
+      "path": "ci-native-evidence/after_bulk_delete-unreachable-target-verification.json",
+      "bytes": 917,
+      "sha256": "fb8d245c1edf1102f09bb2e2eb8fe12fa7ab0155cc49f14a9d0cb17c6587ef1e"
+    },
+    {
+      "path": "ci-native-evidence/after_bulk_delete-unreachable-target.json",
+      "bytes": 16933,
+      "sha256": "c8085b0db63529dbcbdec4e88a6af7452fd0026cf588f6f676dc3b78c56c32d1"
+    },
+    {
+      "path": "ci-native-evidence/after_bulk_delete-unreachable-target.zip",
+      "bytes": 7102,
+      "sha256": "bceafabeba43ad51a588da721f5c7521a14be286a3b00b57322f8cdacdd4f619"
+    },
+    {
+      "path": "ci-native-evidence/before_bulk_delete-corrupt-backup-verification.json",
+      "bytes": 915,
+      "sha256": "0406e45ecc45dfeba65f9e9802481df2bd320622a5aa71096fc87f6d3186eaa7"
+    },
+    {
+      "path": "ci-native-evidence/before_bulk_delete-corrupt-backup.json",
+      "bytes": 16696,
+      "sha256": "f518e1c6cffde1471aaae7dc7304ee38e0612f726d8082510cbc5f025ee83008"
+    },
+    {
+      "path": "ci-native-evidence/before_bulk_delete-corrupt-backup.zip",
+      "bytes": 6086,
+      "sha256": "e4404d0aaf71227907ce463d125414bb2c5974e1fba100850c4d9573f94b77f2"
+    },
+    {
+      "path": "ci-native-evidence/before_bulk_delete-missing-wal-verification.json",
+      "bytes": 917,
+      "sha256": "47844418a9402d48c11997daf88c665a1043aff830f88ab9f7788d033b531045"
+    },
+    {
+      "path": "ci-native-evidence/before_bulk_delete-missing-wal.json",
+      "bytes": 16996,
+      "sha256": "8467ad45e8825b1125716d2f95f1355a89b963cf55a89f1bbbe36a7c67214e5f"
+    },
+    {
+      "path": "ci-native-evidence/before_bulk_delete-missing-wal.zip",
+      "bytes": 7213,
+      "sha256": "b72c9c96d0987555bd7567c87ee790be647a365f52bc30752869c9f6282686e2"
+    },
+    {
+      "path": "ci-native-evidence/before_bulk_delete-none-verification.json",
+      "bytes": 913,
+      "sha256": "0f85839afe6803002c46fdc3555fe3c6d0abe47d50ff82c554558e3e49f9bc83"
+    },
+    {
+      "path": "ci-native-evidence/before_bulk_delete-none.json",
+      "bytes": 18174,
+      "sha256": "eae4f1170531b6107e22967bc6c4b24a83fd71f148f4ade837223d08480a3eac"
+    },
+    {
+      "path": "ci-native-evidence/before_bulk_delete-none.zip",
+      "bytes": 889580,
+      "sha256": "bd649e347de382418a9e8d886c0cbfc2f6d75f67bdb984c6f1a73077f9ed020f"
+    },
+    {
+      "path": "ci-native-evidence/capture-verification.json",
+      "bytes": 925,
+      "sha256": "1607d8757617a51b337783de97ecd9fb5405b792f65f16fd8331c82046daf91c"
+    },
+    {
+      "path": "ci-native-evidence/capture.json",
+      "bytes": 14725,
+      "sha256": "8970872ec8c4dcc0847261d30192da09dbd66267309d82fbbbd5ea35e1ff4019"
+    },
+    {
+      "path": "ci-native-evidence/capture.zip",
+      "bytes": 8414910,
+      "sha256": "824d31a38702458d62fd639759a8830cc52f893f6252663cbf975a8b43419c66"
+    },
+    {
+      "path": "ci-native-evidence/imported_baseline-none-verification.json",
+      "bytes": 913,
+      "sha256": "4c6e5be2e981caa7b35680d48d34ab11b1521574f2e514d8021b95c20f4e320a"
+    },
+    {
+      "path": "ci-native-evidence/imported_baseline-none.json",
+      "bytes": 17942,
+      "sha256": "078b9beff100f04605be295ff1f1c7c80ab0e4a1986fe0027fe187f518f1a9d2"
+    },
+    {
+      "path": "ci-native-evidence/imported_baseline-none.zip",
+      "bytes": 889392,
+      "sha256": "346d42425690d82d661f766acb720e7b09ed8f6b1c26f03b3896da155f8f1cb3"
+    },
+    {
+      "path": "ci-native-evidence/index.json",
+      "bytes": 10852,
+      "sha256": "ac1994bbd49db8487b15a57324444e3e99cced47cd014d6fee392e3ca0a117d6"
+    },
+    {
+      "path": "ci-native/ledger.sqlite",
+      "bytes": 94208,
+      "sha256": "7a8f014a5d28d4db90d6d348e014b8b94754ad2e2dc993d4c2dabb1ef6826b0b"
+    },
+    {
+      "path": "ci-native/staging/2e769b57f6c7450fb211a03f96041f44/admitted.json",
+      "bytes": 4399,
+      "sha256": "a834d60f1261b1dba0331320ed82666df47bdc3d195cdbb2683320aac88446b7"
+    },
+    {
+      "path": "ci-native/staging/2e769b57f6c7450fb211a03f96041f44/container-command.json",
+      "bytes": 976,
+      "sha256": "119e6eb1412aba71805d9aa5202baf4666d704d8d42e7804a81f7bf1c3c88466"
+    },
+    {
+      "path": "ci-native/staging/2e769b57f6c7450fb211a03f96041f44/docker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-native/staging/2e769b57f6c7450fb211a03f96041f44/native-cleanup.json",
+      "bytes": 168,
+      "sha256": "9ce5ce02030373b012c828979f30b5573f0c7ddd9f83edff65987229d789f1b0"
+    },
+    {
+      "path": "ci-native/staging/2e769b57f6c7450fb211a03f96041f44/process.json",
+      "bytes": 110,
+      "sha256": "8e03ac608ebd425fddad0bbf9c0e2bb673fb5585753623185ef8741cda3b42ed"
+    },
+    {
+      "path": "ci-native/staging/2e769b57f6c7450fb211a03f96041f44/worker-exit.json",
+      "bytes": 36,
+      "sha256": "0d2c4a57f482cfebced4cfcf186373ab1e1418f73a2ec95629fe995b014df7b7"
+    },
+    {
+      "path": "ci-native/staging/2e769b57f6c7450fb211a03f96041f44/worker-identity.json",
+      "bytes": 27,
+      "sha256": "3307d690b62cfec454c7ea023bc17dc9a636313e63228efe40e84b7ef3c101c6"
+    },
+    {
+      "path": "ci-native/staging/2e769b57f6c7450fb211a03f96041f44/worker-result.json",
+      "bytes": 97,
+      "sha256": "8f2cc6cad10a6da2ca7e6b9c12147bfb268e64bb5da6a2d144ca2287190414af"
+    },
+    {
+      "path": "ci-native/staging/2e769b57f6c7450fb211a03f96041f44/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-native/staging/56a13473dcb340daba9fa717d694e716/admitted.json",
+      "bytes": 4391,
+      "sha256": "27aade9bf7a8378470a44c212b9d35caae2961817e6e7c855da730bedc5fb494"
+    },
+    {
+      "path": "ci-native/staging/56a13473dcb340daba9fa717d694e716/container-command.json",
+      "bytes": 973,
+      "sha256": "3beb47b75bd7c8d069a932ab3637455edd869323d5dbcdf952a06688322062f2"
+    },
+    {
+      "path": "ci-native/staging/56a13473dcb340daba9fa717d694e716/docker.log",
+      "bytes": 103,
+      "sha256": "085e560222d12f3742d52f03758bb8cbf68def68b28b2db0268ebb1f445695d8"
+    },
+    {
+      "path": "ci-native/staging/56a13473dcb340daba9fa717d694e716/native-cleanup.json",
+      "bytes": 168,
+      "sha256": "a55bba54fcd803b3bea6a6ce6640539cc0a373a9117e726dcd4f8e4a3dba45ee"
+    },
+    {
+      "path": "ci-native/staging/56a13473dcb340daba9fa717d694e716/process.json",
+      "bytes": 110,
+      "sha256": "9e4a61a3a63809aa1dcf952b5bcfa6d5b50fb34ed139818754aa92bc26a5203d"
+    },
+    {
+      "path": "ci-native/staging/56a13473dcb340daba9fa717d694e716/worker-exit.json",
+      "bytes": 36,
+      "sha256": "6d534b00a052fd8642ddd5cdfa1935a10072ff4816e8ebc845824df25280eca0"
+    },
+    {
+      "path": "ci-native/staging/56a13473dcb340daba9fa717d694e716/worker-identity.json",
+      "bytes": 27,
+      "sha256": "7d5520b5a954f5609a1ccea944bae3c85319823f88250cd12b79af65ddc08809"
+    },
+    {
+      "path": "ci-native/staging/56a13473dcb340daba9fa717d694e716/worker-result.json",
+      "bytes": 97,
+      "sha256": "771dc9e40340cf8fe159e3d5f7ceb11d10fb439370364c13a748735a26b03303"
+    },
+    {
+      "path": "ci-native/staging/56a13473dcb340daba9fa717d694e716/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-native/staging/5a9bac7fa8b04b2fad0467144b43acc2/admitted.json",
+      "bytes": 4387,
+      "sha256": "6cf299a194c070c864b131d593fa7d04dfadf700fedb551b6565dc8c7106ce45"
+    },
+    {
+      "path": "ci-native/staging/5a9bac7fa8b04b2fad0467144b43acc2/container-command.json",
+      "bytes": 965,
+      "sha256": "514b66bde2d78f784e31392c24c5e273d7904183d6e5c17ac050f5ae020f0aa4"
+    },
+    {
+      "path": "ci-native/staging/5a9bac7fa8b04b2fad0467144b43acc2/docker.log",
+      "bytes": 163,
+      "sha256": "f910682d47eae7b16cdd61aa7f7d1c36e1a2e401d336caf44441ae49d66ab425"
+    },
+    {
+      "path": "ci-native/staging/5a9bac7fa8b04b2fad0467144b43acc2/native-cleanup.json",
+      "bytes": 168,
+      "sha256": "41cebfbb2d936b4feea3f9f26e79f93cac3f4e2518bfc8e787f94feccace43a2"
+    },
+    {
+      "path": "ci-native/staging/5a9bac7fa8b04b2fad0467144b43acc2/process.json",
+      "bytes": 110,
+      "sha256": "f4ad8bf56dc998f140b6f131162ca52a88fc2f04df0f1e5228946f5a9d82ee1b"
+    },
+    {
+      "path": "ci-native/staging/5a9bac7fa8b04b2fad0467144b43acc2/worker-exit.json",
+      "bytes": 36,
+      "sha256": "7f246f5fe1c7b07df7caf37e6da3e9dff9183fbd59992b4163982be72c57cd99"
+    },
+    {
+      "path": "ci-native/staging/5a9bac7fa8b04b2fad0467144b43acc2/worker-identity.json",
+      "bytes": 27,
+      "sha256": "3bd2539ab2d013ca75df45f667239fb66832edd3fbd55316657962fb532acaaa"
+    },
+    {
+      "path": "ci-native/staging/5a9bac7fa8b04b2fad0467144b43acc2/worker-result.json",
+      "bytes": 97,
+      "sha256": "158ca06db5a9bac9105d891507fbc9328a457265b471c65846d7580716542085"
+    },
+    {
+      "path": "ci-native/staging/5a9bac7fa8b04b2fad0467144b43acc2/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-native/staging/75817d1b8091441bb7d25d9205d2e746/admitted.json",
+      "bytes": 1749,
+      "sha256": "5de9b650d057319a9be7ec9ab3f1848b1cb864f7a98ec5dd474cd5912334c7e2"
+    },
+    {
+      "path": "ci-native/staging/75817d1b8091441bb7d25d9205d2e746/container-command.json",
+      "bytes": 917,
+      "sha256": "8eb79052e400f737d5004c9b43fac45509111c4ba01c2e2a89626adeb4cdaea3"
+    },
+    {
+      "path": "ci-native/staging/75817d1b8091441bb7d25d9205d2e746/docker.log",
+      "bytes": 432,
+      "sha256": "4584012fb623e3b0175f822c2a5d7b46958fe3da3d1275c57474ecba2e355b44"
+    },
+    {
+      "path": "ci-native/staging/75817d1b8091441bb7d25d9205d2e746/native-cleanup.json",
+      "bytes": 168,
+      "sha256": "be178f3b7f0f7ca411d7a3b3edf869ab1ec7a7214ed4d60dce92fa5e1b41d798"
+    },
+    {
+      "path": "ci-native/staging/75817d1b8091441bb7d25d9205d2e746/process.json",
+      "bytes": 110,
+      "sha256": "5df59906fcee8ede95f749be00c0227a745289a07f1fbad8ebeb7b61f49e2374"
+    },
+    {
+      "path": "ci-native/staging/75817d1b8091441bb7d25d9205d2e746/worker-exit.json",
+      "bytes": 36,
+      "sha256": "d8573acf272daa562ec15074715d6edda91a046840c4832c114bed1062c3c735"
+    },
+    {
+      "path": "ci-native/staging/75817d1b8091441bb7d25d9205d2e746/worker-identity.json",
+      "bytes": 27,
+      "sha256": "e3130be6e4c8ac79fe7f87b2fd63ab28749206010d31ea20462992b815cd5357"
+    },
+    {
+      "path": "ci-native/staging/75817d1b8091441bb7d25d9205d2e746/worker-result.json",
+      "bytes": 97,
+      "sha256": "dc241278dc5f56a13cfdc088c5ee1f0b84ee067d3ad64a899127803b9cfc0489"
+    },
+    {
+      "path": "ci-native/staging/75817d1b8091441bb7d25d9205d2e746/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-native/staging/83700e5fa5e84146b6dd3f8edf67d30d/admitted.json",
+      "bytes": 4402,
+      "sha256": "6110d415a7d5af3cf4d3629f123174143faa986d0f2929c8af2c98771eeabb03"
+    },
+    {
+      "path": "ci-native/staging/83700e5fa5e84146b6dd3f8edf67d30d/container-command.json",
+      "bytes": 979,
+      "sha256": "d02ced314a4e91d8794dcd9c7b0456942549e4bbe2689cae0bf93c1ab75d9f55"
+    },
+    {
+      "path": "ci-native/staging/83700e5fa5e84146b6dd3f8edf67d30d/docker.log",
+      "bytes": 103,
+      "sha256": "072bdd374cf4acca521b5f507cda71baccaba16e1ebc37c9bcecf8f3f5f1fd02"
+    },
+    {
+      "path": "ci-native/staging/83700e5fa5e84146b6dd3f8edf67d30d/native-cleanup.json",
+      "bytes": 168,
+      "sha256": "0b6ea61c4decd6af8914c58efe7fbf523a2976b1452f382517a3767f6cdb6b32"
+    },
+    {
+      "path": "ci-native/staging/83700e5fa5e84146b6dd3f8edf67d30d/process.json",
+      "bytes": 110,
+      "sha256": "2e382c71e8c71a769e1fa6e17bc3e68ad740da2e5fe91eafb80f60ef55605a3f"
+    },
+    {
+      "path": "ci-native/staging/83700e5fa5e84146b6dd3f8edf67d30d/worker-exit.json",
+      "bytes": 36,
+      "sha256": "cf197a15bcd79936eb96fd8f147a914868a10a9fe03511188d74eead78dd6b15"
+    },
+    {
+      "path": "ci-native/staging/83700e5fa5e84146b6dd3f8edf67d30d/worker-identity.json",
+      "bytes": 27,
+      "sha256": "653fccc1fe62c81c8dfde8c2b08bc74eb515e7e963a75c798c0c5c817277ef19"
+    },
+    {
+      "path": "ci-native/staging/83700e5fa5e84146b6dd3f8edf67d30d/worker-result.json",
+      "bytes": 97,
+      "sha256": "e8d20c1a7d628c90b84ab493143c7baa191785404ba4ae7da3c38a258ced865c"
+    },
+    {
+      "path": "ci-native/staging/83700e5fa5e84146b6dd3f8edf67d30d/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-native/staging/9023387e362e4b1bb856a7226cc17454/admitted.json",
+      "bytes": 4392,
+      "sha256": "2ba0476ccc21b43d10659dae3b1c55eedc09f5b66fa50047faa3f7ce59d4d5d6"
+    },
+    {
+      "path": "ci-native/staging/9023387e362e4b1bb856a7226cc17454/container-command.json",
+      "bytes": 966,
+      "sha256": "d8fa13604c669a6e6866e83ec8e174dd22cc7dc7134895ef0323640409c19493"
+    },
+    {
+      "path": "ci-native/staging/9023387e362e4b1bb856a7226cc17454/docker.log",
+      "bytes": 163,
+      "sha256": "f910682d47eae7b16cdd61aa7f7d1c36e1a2e401d336caf44441ae49d66ab425"
+    },
+    {
+      "path": "ci-native/staging/9023387e362e4b1bb856a7226cc17454/native-cleanup.json",
+      "bytes": 168,
+      "sha256": "3f7869f6b018593dafafa91e071f7a623815bc467f002841c5e13781c71f6e20"
+    },
+    {
+      "path": "ci-native/staging/9023387e362e4b1bb856a7226cc17454/process.json",
+      "bytes": 110,
+      "sha256": "149e35009eaf0d8c375e9fa1463951961c1a482c0be2f19a8c970c116bca50ae"
+    },
+    {
+      "path": "ci-native/staging/9023387e362e4b1bb856a7226cc17454/worker-exit.json",
+      "bytes": 36,
+      "sha256": "4c33929bfc10c3e2e190920a0928a24557206fa956049a88fa3da2960cd49662"
+    },
+    {
+      "path": "ci-native/staging/9023387e362e4b1bb856a7226cc17454/worker-identity.json",
+      "bytes": 27,
+      "sha256": "916d2101494246af1dff84ac8cf06e8acd906c2f4799c33e1dbcfcb0571465b3"
+    },
+    {
+      "path": "ci-native/staging/9023387e362e4b1bb856a7226cc17454/worker-result.json",
+      "bytes": 97,
+      "sha256": "f9ee4d8dedf318b1daf0d213e97bdcaed4bba7614bf45f6ea5710405a814ccb1"
+    },
+    {
+      "path": "ci-native/staging/9023387e362e4b1bb856a7226cc17454/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-native/staging/bbaf88365efc4474a9ee58d80015ea86/admitted.json",
+      "bytes": 4389,
+      "sha256": "e2325bbf81821aadc04cccd697371ec90a17dc2e8a223f7f61b8b429b04a16bd"
+    },
+    {
+      "path": "ci-native/staging/bbaf88365efc4474a9ee58d80015ea86/container-command.json",
+      "bytes": 965,
+      "sha256": "e62b8506c8abe4af68f394f3902a89f91d26ce67da162cbe903cee731d690082"
+    },
+    {
+      "path": "ci-native/staging/bbaf88365efc4474a9ee58d80015ea86/docker.log",
+      "bytes": 163,
+      "sha256": "f910682d47eae7b16cdd61aa7f7d1c36e1a2e401d336caf44441ae49d66ab425"
+    },
+    {
+      "path": "ci-native/staging/bbaf88365efc4474a9ee58d80015ea86/native-cleanup.json",
+      "bytes": 168,
+      "sha256": "a5ec2ba32bef2cf14e61280b75dbc32a6b41462cfc897efbfefd885dc4166d65"
+    },
+    {
+      "path": "ci-native/staging/bbaf88365efc4474a9ee58d80015ea86/process.json",
+      "bytes": 110,
+      "sha256": "f2bcf65c86805b9b9c76885bcfcd67b3febff4d5aa3987969c47c8a034adb9a4"
+    },
+    {
+      "path": "ci-native/staging/bbaf88365efc4474a9ee58d80015ea86/worker-exit.json",
+      "bytes": 36,
+      "sha256": "fe8e658d129f231974737aadd5d94540006a2295ed15592fb840b7350def6b71"
+    },
+    {
+      "path": "ci-native/staging/bbaf88365efc4474a9ee58d80015ea86/worker-identity.json",
+      "bytes": 27,
+      "sha256": "6f3e862643a91bd35af2f0c3fd0fa3636181a25f33c887fb62471baa14efc804"
+    },
+    {
+      "path": "ci-native/staging/bbaf88365efc4474a9ee58d80015ea86/worker-result.json",
+      "bytes": 97,
+      "sha256": "ba82338e7614229698def7bc62683090dae1adffa9707db91eb2fac48b1f09c7"
+    },
+    {
+      "path": "ci-native/staging/bbaf88365efc4474a9ee58d80015ea86/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/ledger.sqlite",
+      "bytes": 24576,
+      "sha256": "732c35ce1ed8324a8c21ff428e3a3a1e3d5d34c9ce0751044b0580254734c897"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/owner-ready.json",
+      "bytes": 53,
+      "sha256": "c8aff117bb56d5e4ce1332b51a4013408c48856d9b649e2301b7bf52295d2a51"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/owner.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/admitted.json",
+      "bytes": 1725,
+      "sha256": "125d762f6093681c5b30b62015258f72d5d4d99ac69a9641a0727b0577b2fa2d"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/container-command.json",
+      "bytes": 954,
+      "sha256": "36b3711ef53434f8d348b04403568d7bdf1c5e4fdb6ca927708ed12346f616d4"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/docker.log",
+      "bytes": 293,
+      "sha256": "ecb224c9164878a7ad2331e152ccd7a0bdb966bddb9af6352afad38704cc19cd"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/native-cleanup.json",
+      "bytes": 167,
+      "sha256": "ceb474a850e43f40f7be447a0a97938cff95cbbc5b3b46babac13b682a915fed"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/output/initdb.log",
+      "bytes": 784,
+      "sha256": "e0b728c2452e85b595f9451a80335915d93b8142182a8e2fbf5c3a61a5dc6e28"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/output/progress.jsonl",
+      "bytes": 47,
+      "sha256": "3e97cb873b3079fd5aee566574294516d29f9b89649424a7d18ee8794a044441"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/process.json",
+      "bytes": 110,
+      "sha256": "23b725f2eb4f2a3c7740d7e8ac2a956316dbd273b164f7ecdb099a9b77733b99"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/worker-exit.json",
+      "bytes": 35,
+      "sha256": "520941131f4e4e109e1eeda83aff9d0a8eb268555d50d94b90670c0ac3bb845e"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/worker-identity.json",
+      "bytes": 27,
+      "sha256": "db82d58610626f57df7cfa9b58304339353108eed868b0547cd39f2a5987802f"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/worker-result.json",
+      "bytes": 101,
+      "sha256": "94200018dd2528a086ccb8b55d525cd74db21e281ee392d0b0808ec72d6e58c3"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/ledger.sqlite",
+      "bytes": 24576,
+      "sha256": "62ec046737b0acf372969b56ba3868fdd813b09a68d1ed04c70441c3538b0bc2"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/admitted.json",
+      "bytes": 1726,
+      "sha256": "7a942565b3c5c8f50cacc57ebabc741e8d10baeb71721f6943ec129d428668c1"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/container-command.json",
+      "bytes": 956,
+      "sha256": "3ed775fc65d558bd55747dd111b97592c0dc91d66378a2b89e0cd1ac5cfcc9ee"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/docker.log",
+      "bytes": 267,
+      "sha256": "29271d8ace03fb3e3a0f71606163628b7ce83af194b0ca888ea0bf363ce08a05"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/output/initdb.log",
+      "bytes": 784,
+      "sha256": "e0b728c2452e85b595f9451a80335915d93b8142182a8e2fbf5c3a61a5dc6e28"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/output/progress.jsonl",
+      "bytes": 47,
+      "sha256": "3e97cb873b3079fd5aee566574294516d29f9b89649424a7d18ee8794a044441"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/process.json",
+      "bytes": 110,
+      "sha256": "f7bd773dbc655b133e963df915a898a094b514ecbb55ae9bacf1e229b533143f"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/worker-identity.json",
+      "bytes": 27,
+      "sha256": "4bcfe25077875ffab833789c0a2d4adaf934e582823569440b7ff6c22d07bd44"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-lifecycle/qualification.json",
+      "bytes": 17611,
+      "sha256": "284614ff33568f592c78785b73be558b1446c2d236a627012f474731f21e951c"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/ledger.sqlite",
+      "bytes": 32768,
+      "sha256": "4b2bc658f94166a8f3a036078f9a9a2bfed550b8066aea4f9995f665cb126fa1"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/6393690254f14741b375f780f3cbe04c/admitted.json",
+      "bytes": 1738,
+      "sha256": "d14c7e06b3d9a2ada2530f2d31de129eccea483d34699efc081186a06f527f52"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/6393690254f14741b375f780f3cbe04c/container-command.json",
+      "bytes": 946,
+      "sha256": "b55450117f5d92fea11bbf2077809c3c6defb9969ac15096eecb299a2c79bc79"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/6393690254f14741b375f780f3cbe04c/docker.log",
+      "bytes": 432,
+      "sha256": "4584012fb623e3b0175f822c2a5d7b46958fe3da3d1275c57474ecba2e355b44"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/6393690254f14741b375f780f3cbe04c/native-cleanup.json",
+      "bytes": 168,
+      "sha256": "ee5329b96f0d4015fb0bacad61d00f7b55e89959810a210e3064713440f52940"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/6393690254f14741b375f780f3cbe04c/process.json",
+      "bytes": 110,
+      "sha256": "105c5280aea32b77333dc47abf1b5984afa7889384e3e6009b9f781f86ceea1c"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/6393690254f14741b375f780f3cbe04c/worker-exit.json",
+      "bytes": 36,
+      "sha256": "7c233d09ae4044746efceb465f22afd097fa0e164c95f540efb338e3d08e43a8"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/6393690254f14741b375f780f3cbe04c/worker-identity.json",
+      "bytes": 27,
+      "sha256": "bda8cccb9b67996636a2dcaa9d2d27e3fb8339b25ad6de7010de3910489b2afc"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/6393690254f14741b375f780f3cbe04c/worker-result.json",
+      "bytes": 97,
+      "sha256": "99cf1bf9a521bc46c1401265770a59dadb64f4bb032a1d69c4be898dae354948"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/6393690254f14741b375f780f3cbe04c/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/admitted.json",
+      "bytes": 1721,
+      "sha256": "989ebb0b02c49c07ad4ad24f890d53d49a4414abdf5bba0d596dcb71b4946bbb"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/container-command.json",
+      "bytes": 946,
+      "sha256": "dc33bce56d65e9f5f29ea130f097fd4b1e716268f7e28d527ca81926efa11e33"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/docker.log",
+      "bytes": 293,
+      "sha256": "ecb224c9164878a7ad2331e152ccd7a0bdb966bddb9af6352afad38704cc19cd"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/native-cleanup.json",
+      "bytes": 167,
+      "sha256": "8812a4c3e3833e3d3948fb784cffd0085aa7292582e7fe839ff4654aef7254f0"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/output/initdb.log",
+      "bytes": 784,
+      "sha256": "e0b728c2452e85b595f9451a80335915d93b8142182a8e2fbf5c3a61a5dc6e28"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/output/progress.jsonl",
+      "bytes": 47,
+      "sha256": "3e97cb873b3079fd5aee566574294516d29f9b89649424a7d18ee8794a044441"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/process.json",
+      "bytes": 110,
+      "sha256": "b8935883cd4a6f8f228aa5c7ba199ce4454fc70f5cf325a3cf98fab165000a54"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/worker-exit.json",
+      "bytes": 35,
+      "sha256": "07c9492032d968f48f8d611d05c556383ed76dcea022994ead2aed7f1c53402e"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/worker-identity.json",
+      "bytes": 27,
+      "sha256": "b4ba8c2d86d42737d262a1418036ac8f9440b9ba828c6570708929f3ec113b61"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/worker-result.json",
+      "bytes": 101,
+      "sha256": "94200018dd2528a086ccb8b55d525cd74db21e281ee392d0b0808ec72d6e58c3"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-provider.json",
+      "bytes": 509,
+      "sha256": "eefbc66ff33396aabda88a91a4fad2525a50920512726a15d11caaedbe8a152f"
+    }
+  ],
+  "copied_bytes": 11485421,
+  "omitted": [
+    {
+      "path": "ci-native/accepted",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-native/staging/56a13473dcb340daba9fa717d694e716/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-native/staging/9023387e362e4b1bb856a7226cc17454/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-native/staging/5a9bac7fa8b04b2fad0467144b43acc2/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-native/staging/2e769b57f6c7450fb211a03f96041f44/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-native/staging/83700e5fa5e84146b6dd3f8edf67d30d/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-native/staging/bbaf88365efc4474a9ee58d80015ea86/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-native/staging/75817d1b8091441bb7d25d9205d2e746/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-native/owner.lock",
+      "reason": "outside diagnostic file allowlist"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/accepted",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/accepted",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/6393690254f14741b375f780f3cbe04c/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/accepted",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/input",
+      "reason": "excluded: inputs and accepted artifacts are retained by the independent seven-case exporter"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/owner.lock",
+      "reason": "outside diagnostic file allowlist"
+    },
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/output/versions.txt",
+      "reason": "outside diagnostic file allowlist"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/owner.lock",
+      "reason": "outside diagnostic file allowlist"
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/output/versions.txt",
+      "reason": "outside diagnostic file allowlist"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/owner.lock",
+      "reason": "outside diagnostic file allowlist"
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/output/versions.txt",
+      "reason": "outside diagnostic file allowlist"
+    }
+  ],
+  "unreadable": [
+    {
+      "path": "ci-lifecycle/hard-owner-loss/staging/698eb984b6924c9d93c06dc2b2fc0299/output/primary.log",
+      "reason": "PermissionError",
+      "errno": 13
+    },
+    {
+      "path": "ci-lifecycle/hard-worker-loss/staging/0cf6422d88a9441e91a298858be5cd83/output/primary.log",
+      "reason": "PermissionError",
+      "errno": 13
+    },
+    {
+      "path": "ci-lifecycle/user-cancel/staging/d454e7e528754a22ad50812b1e261930/output/primary.log",
+      "reason": "PermissionError",
+      "errno": 13
+    }
+  ],
+  "scope": "Exact readable files copied after qualification. Unreadable interrupted native output is recorded, not chmodded or silently claimed retained. SQLite files are raw diagnostic bytes, not a consistent online backup. Complete accepted native artifacts and independent proofs come from ci-native-evidence. This packaging step does not rerun or determine the success of native tests."
+}

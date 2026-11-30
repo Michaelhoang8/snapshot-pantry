@@ -1,0 +1,9 @@
+{
+  "image": "postgres@sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763",
+  "image_id": "sha256:b13c09fd6715320d084ad6f6f91373d07129f4678d3776b63291f1354a838be3",
+  "architecture": "amd64",
+  "os": "linux",
+  "checked_at": "2026-11-30T04:23:52.168880+00:00",
+  "version": "postgres (PostgreSQL) 18.7 (Debian 18.7-1.pgdg12+5)",
+  "source": "Docker Official Image maintained by the PostgreSQL Docker community; PostgreSQL upstream licence retained in sources/POSTGRESQL-COPYRIGHT.txt."
+}
