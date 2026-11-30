@@ -1,0 +1,28 @@
+{
+  "method": {
+    "schema": "pantry-method/v1",
+    "id": "41179e6c4568a2c3f835e0d247cbb3b1a929620af0af361f03d778a28c372ab6",
+    "files": {
+      "pantry/contract.py": "e40c237fa45bad98146e3f5c2f34df910dad160a9f7f05f460f7960737cc9724",
+      "pantry/source.py": "5dbbafa94f69b1569d27a5402db9e21a16c3df23234f61ebb49730a9ca97ccc8",
+      "pantry/artifacts.py": "c1191918ab5f98137dd4463f86f108d8bf1ee55029dcf7275f9b35840e2657d0",
+      "pantry/native.py": "25c5388da2ec12a5b9b86ec38d4e6f778678c6db8da3ec198e72368f39e47fea",
+      "pantry/analysis.py": "45626a714e597ad863a9cebf69c921af4520042135e7303737344ab2f14da780",
+      "pantry/worker.py": "8ed19b4086d3c6e39356bd214b27d6494d7debba792152fab9fa45a15b2dea1c",
+      "pantry/store.py": "0930b91ebf46c51a0b798df05bd7d285816d33249eef07114bbaf91bfccd5bcc",
+      "pantry/service.py": "755bb7237f50497216656a8427bb6429614ac943ce2424d8a55885eab8e4467a",
+      "native/guardian.sh": "e9511cd45fca79e0582367166ec0ac06f4c0eb90d8afff2052334d3a3989544a",
+      "native/common.sh": "0416482282b37e93e5c21aae98f0c3a78bf975c0314038d4905cd7a0f89b28cf",
+      "native/capture.sh": "691859956071ff3e89012cccc59f4dde5ddff8c308cfa94222eeaa021e254537",
+      "native/restore.sh": "70dc23b6947d5c7e2d9e927a93fcf4c13a89e982a56e139915cc1aa9193ec1c3"
+    },
+    "image": "postgres@sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763"
+  },
+  "ui_sources": {
+    "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+    "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+    "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a",
+    "web/legacy-dark.css": "ab9172dbce9745b2a20271b3089b15b011ed02dbbb030e370c682b72665c15fe"
+  },
+  "scope": "Exact pre-Linux-output-permission method and UI source bytes. Existing seven native examples and root capture/restore downloads remain unchanged."
+}

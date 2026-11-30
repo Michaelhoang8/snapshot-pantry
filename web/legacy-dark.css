@@ -1,0 +1,132 @@
+@font-face {
+  font-family: 'Albert Sans';
+  src: url('/fonts/AlbertSans.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/SpaceMono-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --paper: #17131c;
+  --ink: #e9e0ee;
+  --muted: #b7aabd;
+  --line: #44374e;
+  --accent: #d0b0f1;
+  --panel: #211a28;
+}
+html,
+body {
+  background: #17131c !important;
+  color: #e9e0ee !important;
+  font-family: 'Albert Sans', sans-serif !important;
+}
+body {
+  margin: 0;
+}
+.legacy-notice {
+  grid-column: 1 / -1;
+  padding: 12px 24px;
+  background: #30233a;
+  color: #ead9fb;
+  font-size: 14px;
+  font-family: 'Albert Sans', sans-serif;
+}
+.legacy-notice a,
+a {
+  color: #d8b7f4 !important;
+}
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+select,
+textarea {
+  font-family: 'Albert Sans', sans-serif !important;
+}
+code,
+pre,
+.mono {
+  font-family: 'Space Mono', monospace !important;
+}
+header,
+aside,
+main,
+section,
+article,
+.shelf,
+.workspace,
+.sidebar,
+.storage-card,
+.snapshot-card,
+.panel,
+.browser,
+.file-browser,
+.table-wrap,
+.table-scroll,
+.stats,
+.collection,
+.collection-button,
+.collection-list,
+.comparison,
+.empty,
+.dialog,
+dialog {
+  background-color: #1b1621 !important;
+  color: #e9e0ee !important;
+  border-color: #4e3c5b !important;
+}
+button,
+input,
+select,
+textarea {
+  background: #2b2034 !important;
+  color: #f0e1fa !important;
+  border-color: #725284 !important;
+}
+button[aria-selected='true'],
+button[aria-pressed='true'],
+.active,
+.selected {
+  background: #4a335a !important;
+}
+table,
+thead,
+tbody,
+tr,
+th,
+td {
+  color: #e8dced !important;
+  background-color: transparent !important;
+  border-color: #4d3d58 !important;
+}
+dialog::backdrop {
+  background: #08060bd9;
+}
+label,
+p,
+small,
+dt,
+.muted,
+.hint,
+.subtitle {
+  color: #c0b1cb !important;
+}
+main,
+section,
+article,
+aside {
+  min-width: 0;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #e5c5ff;
+  outline-offset: 3px;
+}

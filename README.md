@@ -1,91 +1,134 @@
 # Snapshot Pantry
 
-A local file-snapshot store with content-addressed deduplication, immutable version manifests, integrity verification, snapshot comparison, and verified ZIP restoration.
+A PostgreSQL recovery workbench built with React, TypeScript and Python. Capture a real physical base backup, retain archived WAL, then restore an isolated copy to a named point and compare every recovered record with its expected state.
 
-![Snapshot Pantry](docs/workbench.png)
+The baseline is **11,489 real USGS catalog records from October 2026**. Local notes, a rolled-back transaction, bulk deletion and recovery faults are explicitly authored exercises. No database endpoint or cloud account is required.
 
-## Interface
+![Current native backup and named recovery timeline](docs/screenshots/portable-overview.jpg)
 
-The file-browser layout groups saved collections in the left navigation and keeps storage usage visible while scrolling. The main file table opens a selected snapshot; **Compare versions** switches to the manifest comparison. **New snapshot** opens a centered staging dialog, with local file selection, relative paths, and sample bundles. Saving closes the dialog and selects the new version. Narrow screens use a horizontally scrollable collection list and file table.
+## Actual browser screenshots
 
-## Run
+These are genuine local browser captures. The [capture manifest](docs/screenshots/manifest.json) records exact bytes, dimensions, source bindings and chronology; the [browser session](evidence/browser-session.json) records actual actions and downloads. Seven initial captures retain their original method before the [Linux permission follow-up](docs/LINUX-PERMISSIONS.md). Later captures use the corrected native method. The initial screenshots and their artifact receipts were not relabelled.
 
-Requires Python 3.10+. No runtime dependencies or API keys.
+<details>
+<summary>Capture, restore and record inspection — initial recorded workflow</summary>
+
+Configure 250 authored working-copy deletions.
+
+![Capture configuration](docs/screenshots/capture-configuration.jpg)
+
+Inspect the actual captured timeline and archived WAL.
+
+![Completed capture](docs/screenshots/capture-timeline.jpg)
+
+Restore the 250 removed records to the pre-deletion point.
+
+![Restored records](docs/screenshots/restored-rows.jpg)
+
+Compare actual membership and inspect source fields.
+
+![Paged record comparison](docs/screenshots/comparison-table.jpg)
+
+![Paired record inspector](docs/screenshots/record-comparison.jpg)
+
+Inspect the accepted native proof and original publisher attribution.
+
+![Native artifact receipt](docs/screenshots/native-artifacts.jpg)
+
+![Source and interpretation](docs/screenshots/source.jpg)
+
+</details>
+
+<details>
+<summary>Failure, recovery, cancellation and phone layout — current method</summary>
+
+This cancellation reached the claimed Python worker before PostgreSQL launched. Separate automated drills cancel actual active PostgreSQL work.
+
+![Pre-native cancellation](docs/screenshots/cancelled.jpg)
+
+Withhold a WAL segment in an isolated copy and observe native rejection.
+
+![Fault configuration](docs/screenshots/fault-configuration.jpg)
+
+![Missing WAL rejected](docs/screenshots/missing-wal.jpg)
+
+![Rejected recovery proof](docs/screenshots/rejection-detail.jpg)
+
+A subsequent actual browser restore recovers 20 records; its accepted manifest is visible in execution history.
+
+![Successful recovery history](docs/screenshots/execution-history.jpg)
+
+![Phone recovery layout](docs/screenshots/mobile.jpg)
+
+![Phone record inspector](docs/screenshots/mobile-record.jpg)
+
+</details>
+
+<details>
+<summary>Preserved file-snapshot workflow — authored sample files</summary>
+
+The separate legacy engine verifies three files and 65,609 bytes, then compares two authored sample versions. These are file snapshots, not PostgreSQL backup artifacts.
+
+![Legacy file verification](docs/screenshots/legacy-files.jpg)
+
+![Legacy version comparison](docs/screenshots/legacy-comparison.jpg)
+
+</details>
+
+## Try the workflow
+
+Requirements: Python 3.11+, Node 24+, and Docker with a Linux amd64 engine. Python application code uses the standard library. The pinned PostgreSQL image is acquired by the bootstrap script; it does not install a system database.
 
 ```sh
-python run.py --port 8000
+python scripts/bootstrap.py
+npm ci
+npm run build
+python scripts/seed_demo.py --workspace .runtime/demo
+python -m pantry.server --workspace .runtime/demo --port 8924
 ```
 
-Open http://127.0.0.1:8000/. The ignored `data/` directory holds SQLite metadata and chunk files. Use `--data path/to/pantry` for another store. Fresh stores are empty; sample buttons stage fictional files without saving them automatically.
+Open `http://127.0.0.1:8924`. The seed executes seven actual native cases; it does not copy canned results into the UI. Choose a captured history, select a named restore point, and use **Test restore**. **Inspect** opens a paired record comparison. **Receipt JSON** and **Evidence ZIP** export the accepted native proof.
 
-## Workflows
+Each native job uses one serial container with a **768 MiB memory limit, 1.5 CPU limit, 128 PID limit, no network and no host database ports**. Working PostgreSQL files live in bounded tmpfs; accepted backup/WAL packages and receipts persist in the chosen workspace. Stop the server with Ctrl+C to clean up owned work. Existing workspaces and evidence are retained.
 
-- Choose files, edit their logical relative paths, and save a snapshot into a named collection.
-- Stage the baseline/revised studies to explore deduplication and change classification.
-- Open any saved snapshot and inspect file sizes, chunk counts, and hashes.
-- Verify manifest, chunk, and reconstructed-file integrity.
-- Restore a ZIP only after every content check succeeds.
-- Compare any two snapshot manifests and export their added/removed/modified/unchanged paths.
-- Export a manifest with full file/chunk digests for inspection.
+## What is actually exercised
 
-Adding a file at the same staged path replaces that draft entry. Saving does not clear staging, so subsequent changes can become the next collection version. Browser refresh discards the draft; saved snapshots remain. Refresh ledger preserves staged files while updating the expected version. A concurrent stale save receives 409 instead of silently advancing from an outdated base.
+| Point or fault | Expected and verified result |
+|---|---|
+| Imported baseline | 11,489 original records; no local notes |
+| Before bulk deletion | 11,489 records; five authored notes; the separate seven-row deletion was rolled back |
+| After bulk deletion, seeded 100-row case | 11,389 records; the committed deletion is visible |
+| Corrupted backup copy | `pg_verifybackup` rejects modified `PG_VERSION` before startup |
+| Withheld target WAL segment | Recovery fails before its configured target; no restored rows are accepted |
+| Unrecorded target name | Native recovery fails after available WAL ends; no restored rows are accepted |
+| Cancellation or hard process loss | Owned container and CLI end; partial output remains unaccepted; restart reconciles durable state |
 
-## Reproduce the study
+Successful restores pause at the **exact recorded LSN** on timeline 1, compare every source field and local note, then promote to timeline 2. Named targets avoid ambiguous timestamp cutoffs. This is a local recovery experiment, not a managed backup service, high-availability deployment or power-loss certification.
 
-1. Keep collection `field-notes`, stage the baseline study, and save version 1.
-2. Stage the revised study and save version 2.
-3. Compare versions 1 and 2, verify version 2, and restore its ZIP.
+## Retained evidence
 
-Each snapshot contains 65,609 logical bytes. Together they reference 131,218 bytes while using four catalogued chunks totaling 49,225 bytes. One file is added, one removed, one modified, and one unchanged. The rename-like change is intentionally reported as remove/add rather than inferred as a rename.
+- [Seven native experiments and exact artifact packages](evidence/native-portable/index.json)
+- [Independent source review](evidence/source-review.json) and [acceptance/ownership review](evidence/ownership-review.json)
+- [Validation and reproduction commands](docs/VALIDATION.md)
+- [Actual browser artifact reconciliation](evidence/browser/portable-durable-binding.json) and [hosted CI definition](docs/CI.md)
+- [Architecture and recovery boundaries](docs/ARCHITECTURE.md)
+- [Runbook](docs/RUNBOOK.md), [source/tool provenance](docs/SOURCES.md), and [interview guide](docs/INTERVIEW.md)
 
-The [example manifest](docs/example-manifest.json) and [comparison](docs/example-comparison.json) show these outputs. A manifest contains metadata and hashes, not content; it is insufficient for restoration without the chunk store.
-
-## Storage design
-
-Files are divided into fixed 16 KiB chunks. A blob is addressed by SHA-256 under `blobs/<first-two-hex>/<full-hash>`. Identical chunks share a file across paths, snapshots, and collections. Empty files have no chunks and retain the SHA-256 of empty content.
-
-Uploads are validated completely before writes. Publication takes a SQLite `BEGIN IMMEDIATE` transaction, checks the collection's expected version, writes missing chunks through flushed/fsynced temporary files and atomic replacement, inserts chunk catalog entries, and commits a complete immutable snapshot manifest. Existing chunks are verified before reuse. Concurrent writers to the same expected version have exactly one winner.
-
-The filesystem and SQLite are not one atomic transaction. If publication fails after writing chunks, the database rolls back and no incomplete snapshot is published, but unreferenced blobs can remain. The storage view reports these separately; a later successful upload can reuse them. There is no deletion or garbage collection. Filesystem directory durability is platform-dependent; the app does not claim power-loss-proof storage. Back up the entire data directory while the service is stopped.
-
-Each canonical JSON manifest has a digest and validated schema. Verification reads every referenced chunk, checks its size/hash, reconstructs each file, and checks the file size/hash. Restore completes the same checks before returning a ZIP. A failure returns an error rather than a partial archive. ZIPs preserve bytes and logical paths, not original timestamps, permissions, symlinks, or directory metadata; entries use a fixed timestamp and regular-file mode.
-
-Hashes detect accidental corruption, not an attacker able to rewrite both metadata and content. This is an unencrypted, unauthenticated loopback laboratory, not a replicated backup service or an independent backup of its own data.
-
-## Accounting
-
-Logical bytes sum file sizes across every snapshot, including repeated references. Catalogued chunk bytes count distinct committed chunks once. Physical chunk bytes sum hash-named files on disk, including unreferenced chunks. Database/filesystem metadata, temporary files, and generated ZIP compression are excluded. Storage accounting is an observation, not a content-integrity scan; concurrent writes can briefly appear as unreferenced files. Use Verify for content checks. Snapshot comparison reads validated manifests and does not reread chunks.
-
-## API
-
-| Endpoint | Purpose |
-| --- | --- |
-| `GET /api/state` | Snapshot shelf and storage accounting |
-| `GET /api/snapshots/{id}` | Manifest and snapshot identity |
-| `GET /api/snapshots/{id}/zip` | Verified ZIP restoration |
-| `POST /api/snapshots` | `{collection, expected, files: [{path, base64}]}` |
-| `POST /api/verify` | `{id}`; verify every referenced file |
-| `POST /api/compare` | `{before, after}`; manifest comparison |
-
-Errors use JSON `{error}`: 400 validation, 403 origin, 404 missing, 409 stale version, 413 body limit, 415 content type, 422 integrity failure, or 503 unavailable local storage. The server binds to 127.0.0.1, validates Host/Origin, rejects duplicate JSON fields/nonfinite constants, and serves only explicit static assets. Data directories are not exposed as static files.
-
-## Limits
-
-At most 200 snapshots per store, 32 files per snapshot, 2 MiB per file, and 4 MiB total file data per snapshot. POST bodies are capped at 6 MB to accommodate base64. The browser checks aggregate sizes before reading selected files into memory.
-
-Collections use 1–48 lowercase letters/digits/hyphens, starting with a letter. Logical paths use at most four components and 180 total characters, with simple ASCII names. Traversal, absolute paths, backslashes, hidden names, Windows device names, trailing dots/spaces, case-insensitive duplicates, and file/directory prefix conflicts are rejected. No filesystem extraction occurs on the server.
-
-## Validation
-
-Node.js 22+ is needed only for frontend syntax checking.
+The independent verifier imports no application modules. It re-reads the publisher CSV, checks every SQL snapshot, recomputes physical base-file SHA256 checksums, and checks native restore-point, transaction, cleanup and promotion receipts. It does not implement PostgreSQL's WAL decoder; actual replay is performed by PostgreSQL.
 
 ```sh
 python -m unittest discover -s tests -v
-npm run check
+python scripts/verify_recovery.py --artifact evidence/native-portable/before_bulk_delete-none.zip --capture evidence/native-portable/capture.zip --receipt evidence/native-portable/before_bulk_delete-none.json
+python scripts/qualify_native.py --workspace .runtime/new-lifecycle-drill
+npm run build
 ```
 
-Twelve tests cover binary/empty/nested-file restoration, deduplication across files/versions/collections, eight competing writers, injected transaction rollback and orphan reuse, corrupted/missing chunks, manifest/file hashes, all comparison categories, portable-path collisions and prefix conflicts, bounds, HTTP behavior, and prevention of corrupt ZIP downloads. CI runs Python 3.11/3.13 on Ubuntu and Windows.
+## Job reference
 
-Browser checks covered baseline/revised snapshot creation, verification, comparison, manifest/ZIP downloads, unsafe-path rejection without a new version, real PNG upload/restoration, and persistence after refresh. Independent Python checks verified all sample ZIP bytes, every chunk/file hash, canonical manifest digest, comparison categories, and exact uploaded-PNG restoration.
+The project follows the database-operation interface responsibilities in ClickHouse's [Full Stack Software Engineer – Postgres](https://jobs.ashbyhq.com/clickhouse/8d7ef0a5-5a0a-4598-b39d-c4c0ac011547/) posting: React/TypeScript, backend APIs, database backup/replication diagnostics, testing and accessibility. Its official Ashby API listed the role as remote with Canada among the locations, published October 6, 2026, and asking for 1–4 years of experience. [Exact verification metadata](docs/job-source.json) records the retrieval and source hashes. This is an independent portfolio project, with no employer affiliation or production-work claim.
 
-The file-browser redesign was checked in the browser at desktop and 390-pixel widths. Checks covered collection navigation, verifying stored files, dialog dismissal, staging and saving two fictional design-review versions, and a comparison with one added, removed, modified, and unchanged file.
+## Data and preserved implementation
+
+Source: **U.S. Geological Survey, ComCat/FDSN Event Web Service**. The [frozen CSV](sources/usgs-2026-10.csv) preserves every original field, contributor code, null-like empty value and negative magnitude/depth. The six returned event types are retained; not every record is an earthquake. [Attribution and terms](docs/SOURCES.md) explain the public-domain policy and third-party exceptions.
+
+The original content-addressed file-snapshot engine, UI and tests remain under [legacy](legacy/README.md), served at `/legacy/` with an accessible dark theme. It is a separate file-snapshot exercise, not PostgreSQL recovery.

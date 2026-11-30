@@ -1,0 +1,26 @@
+{
+  "scope": "Two original actual root browser captures and served legacy overlay/gateway source preserved before the CSS grid correction. The added notice occupied a normal grid cell and displaced aside/main; grid-column:1/-1 gives the notice its own full-width row. Snapshot engine and native method unchanged. Fixed screenshots are captured separately.",
+  "before": {
+    "legacy-comparison-before-grid-fix.jpg": {
+      "bytes": 36633,
+      "sha256": "d7573aa2e5a8738f7cd395c363d71664b940ba701f4a499044ff6cf6f949c5b4",
+      "width": 1265,
+      "height": 712
+    },
+    "legacy-dark-before-grid.css": {
+      "bytes": 2027,
+      "sha256": "ab9172dbce9745b2a20271b3089b15b011ed02dbbb030e370c682b72665c15fe"
+    },
+    "legacy-files-before-grid-fix.jpg": {
+      "bytes": 36611,
+      "sha256": "1d226ec32c98c01e4ca53ac82e5325728f7a0b197789d1314015528d80dd5307",
+      "width": 1265,
+      "height": 712
+    },
+    "legacy-gateway-before-grid.py": {
+      "bytes": 1062,
+      "sha256": "bbb0f831deb42d4cedd36072159645030f2b8a8eb922714066ea4e0b224c54c2"
+    }
+  },
+  "after_css_sha256": "a198cbdbaccdd166845b1a7fa4c1139d09d31377644f175368355beab3433b06"
+}

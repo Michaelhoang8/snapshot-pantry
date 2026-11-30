@@ -1,0 +1,300 @@
+{
+  "schema": "pantry-browser-captures/v1",
+  "recorded_at": "2026-11-30T04:08:47.143482+00:00",
+  "capture_method": "Actual root CUA browser screenshots saved as returned JPEG bytes; no generated UI mockups or image edits. Image pixel dimensions are authoritative; desktop used the normal browser viewport, not an asserted override.",
+  "chronology": "Seven initial-method screenshots remain unchanged after the Linux output-permission fix. Main UI source did not change across that native fix. Ten later captures show the current native method or separately preserved legacy engine. Two pre-grid-fix legacy screenshots remain under evidence/ui and are not relabelled as fixed.",
+  "root_observations": {
+    "main_mobile_document_client_width": 375,
+    "main_mobile_document_scroll_width": 375,
+    "legacy_desktop_document_client_width": 1265,
+    "legacy_desktop_document_scroll_width": 1265,
+    "legacy_aside_extent": [
+      0,
+      230
+    ],
+    "legacy_main_extent": [
+      230,
+      1265
+    ],
+    "font": "Albert Sans with Space Mono for code/tabular values",
+    "main_desktop_mobile_legacy_console_warn_error": []
+  },
+  "images": [
+    {
+      "file": "cancelled.jpg",
+      "bytes": 56219,
+      "sha256": "27b2cb16430f7540508c9e6f6d17edb98b9b4621309dc499cc62c3b06f262ab2",
+      "width": 1265,
+      "height": 712,
+      "file_saved_at_utc": "2026-11-30T03:58:21.988713+00:00",
+      "description": "Actual browser request cancelled after Python claim but before native PostgreSQL launch.",
+      "phase": "current-browser-method",
+      "native_method": "488629fe683e3790d7f0d3f5c33824bd929b0c64dadfa85a76ea7ac814cbfaf3",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "capture-configuration.jpg",
+      "bytes": 46881,
+      "sha256": "10e2b7ac3e1d774412179184b172dbcf92dece6d64341212b3d5e83b508df2dd",
+      "width": 1280,
+      "height": 720,
+      "file_saved_at_utc": "2026-11-30T03:47:14.154126+00:00",
+      "description": "Initial actual browser capture configured with 250 authored working-copy deletions.",
+      "phase": "initial-browser-method",
+      "native_method": "41179e6c4568a2c3f835e0d247cbb3b1a929620af0af361f03d778a28c372ab6",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "capture-timeline.jpg",
+      "bytes": 67730,
+      "sha256": "8293a6144b2d3ac8fdf8cb422b9ff5118ba30f256598b3fa3022e638abd92ec9",
+      "width": 1265,
+      "height": 712,
+      "file_saved_at_utc": "2026-11-30T03:47:35.344110+00:00",
+      "description": "Initial browser capture: 11,489 source rows and 11,239 after the authored deletion.",
+      "phase": "initial-browser-method",
+      "native_method": "41179e6c4568a2c3f835e0d247cbb3b1a929620af0af361f03d778a28c372ab6",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "comparison-table.jpg",
+      "bytes": 74252,
+      "sha256": "5aa1b2f50db411ce2832f8cb4668eea3a43984719b9a733f3045e1e7924cc6e1",
+      "width": 1265,
+      "height": 712,
+      "file_saved_at_utc": "2026-11-30T03:49:53.891920+00:00",
+      "description": "Initial browser restore: actual paged source/current/restored membership comparison.",
+      "phase": "initial-browser-method",
+      "native_method": "41179e6c4568a2c3f835e0d247cbb3b1a929620af0af361f03d778a28c372ab6",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "execution-history.jpg",
+      "bytes": 64616,
+      "sha256": "d806dbef4e176c03c4fc03650a01ddb6d000177dcc0ec54896e75922ddbdc785",
+      "width": 1265,
+      "height": 712,
+      "file_saved_at_utc": "2026-11-30T04:00:05.798778+00:00",
+      "description": "Current-method actual 20-row recovery admission, claim and accepted manifest.",
+      "phase": "current-browser-method",
+      "native_method": "488629fe683e3790d7f0d3f5c33824bd929b0c64dadfa85a76ea7ac814cbfaf3",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "fault-configuration.jpg",
+      "bytes": 50251,
+      "sha256": "1f0b8e9d799fc118fb5cf00a1871eb99d16cf928bfe88212786d121355e4f37c",
+      "width": 1280,
+      "height": 720,
+      "file_saved_at_utc": "2026-11-30T03:58:28.241603+00:00",
+      "description": "Actual browser missing-WAL experiment configured on an isolated backup copy.",
+      "phase": "current-browser-method",
+      "native_method": "488629fe683e3790d7f0d3f5c33824bd929b0c64dadfa85a76ea7ac814cbfaf3",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "legacy-comparison.jpg",
+      "bytes": 53025,
+      "sha256": "1dffba3d9a523b16273d4cc5cc21840c5cb95b06d2256d8ef890f0e502e2d761",
+      "width": 1265,
+      "height": 712,
+      "file_saved_at_utc": "2026-11-30T04:06:59.599334+00:00",
+      "description": "Preserved authored sample versions: one added, modified, removed and unchanged file.",
+      "phase": "legacy-grid-corrected",
+      "native_method": null,
+      "ui_sha256": {
+        "legacy/index.html": "6495d7b59afffd843620e7b7eafd291f4bcdb948b2946992807fd77f1965e9f8",
+        "legacy/app.js": "c1125b052a9d3d34e5a5a8102093ea32f9cdd8dc6fdd58ae2cf2b724fcb265ba",
+        "legacy/style.css": "07f8a9f5e47adc00b37296e10843e0cd3fcb48c1ede278bea9fe695dc18fe7c3",
+        "pantry/legacy.py": "bbb0f831deb42d4cedd36072159645030f2b8a8eb922714066ea4e0b224c54c2",
+        "web/legacy-dark.css": "a198cbdbaccdd166845b1a7fa4c1139d09d31377644f175368355beab3433b06"
+      }
+    },
+    {
+      "file": "legacy-files.jpg",
+      "bytes": 50524,
+      "sha256": "664d43d025ac356686e95b2ca247dff4199644c49dff7a1d8f3f7058e6c02406",
+      "width": 1265,
+      "height": 712,
+      "file_saved_at_utc": "2026-11-30T04:06:48.256387+00:00",
+      "description": "Preserved file-snapshot v2 after the grid correction; 3 files and 65,609 bytes verified.",
+      "phase": "legacy-grid-corrected",
+      "native_method": null,
+      "ui_sha256": {
+        "legacy/index.html": "6495d7b59afffd843620e7b7eafd291f4bcdb948b2946992807fd77f1965e9f8",
+        "legacy/app.js": "c1125b052a9d3d34e5a5a8102093ea32f9cdd8dc6fdd58ae2cf2b724fcb265ba",
+        "legacy/style.css": "07f8a9f5e47adc00b37296e10843e0cd3fcb48c1ede278bea9fe695dc18fe7c3",
+        "pantry/legacy.py": "bbb0f831deb42d4cedd36072159645030f2b8a8eb922714066ea4e0b224c54c2",
+        "web/legacy-dark.css": "a198cbdbaccdd166845b1a7fa4c1139d09d31377644f175368355beab3433b06"
+      }
+    },
+    {
+      "file": "missing-wal.jpg",
+      "bytes": 69354,
+      "sha256": "afdb7673405cf10b2106f201af683e41db50715462f37cff477eec408194aaff",
+      "width": 1265,
+      "height": 712,
+      "file_saved_at_utc": "2026-11-30T03:59:08.512048+00:00",
+      "description": "Actual missing-WAL recovery rejected without accepting restored rows.",
+      "phase": "current-browser-method",
+      "native_method": "488629fe683e3790d7f0d3f5c33824bd929b0c64dadfa85a76ea7ac814cbfaf3",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "mobile-record.jpg",
+      "bytes": 34783,
+      "sha256": "18f4f1ceb312e80d788066321c9fcbb53fff3bb6ed6e730a381aa5fb22186f96",
+      "width": 390,
+      "height": 844,
+      "file_saved_at_utc": "2026-11-30T04:01:54.454572+00:00",
+      "description": "Stacked current-method record comparison; Escape returned focus to Inspect.",
+      "phase": "current-browser-method",
+      "native_method": "488629fe683e3790d7f0d3f5c33824bd929b0c64dadfa85a76ea7ac814cbfaf3",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "mobile.jpg",
+      "bytes": 34265,
+      "sha256": "78a19cfd71bfea2864e79509ca95022abe575d0f0fe94f3a374e0d56cec4607d",
+      "width": 375,
+      "height": 812,
+      "file_saved_at_utc": "2026-11-30T04:01:43.538906+00:00",
+      "description": "Current-method 20-row recovery on the narrow browser viewport, without page overflow.",
+      "phase": "current-browser-method",
+      "native_method": "488629fe683e3790d7f0d3f5c33824bd929b0c64dadfa85a76ea7ac814cbfaf3",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "native-artifacts.jpg",
+      "bytes": 57829,
+      "sha256": "a528a8ece55866748e81781176e6d657f942f446311ef75cf6b7870f3696b8ec",
+      "width": 1280,
+      "height": 720,
+      "file_saved_at_utc": "2026-11-30T03:51:50.151374+00:00",
+      "description": "Initial browser restore artifact and receipt inspection; exact old method retained.",
+      "phase": "initial-browser-method",
+      "native_method": "41179e6c4568a2c3f835e0d247cbb3b1a929620af0af361f03d778a28c372ab6",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "portable-overview.jpg",
+      "bytes": 66712,
+      "sha256": "edc8800edad338799aaa1dbc135500cb9e7ec67e0f9ccf56dc1c742517cb2809",
+      "width": 1265,
+      "height": 712,
+      "file_saved_at_utc": "2026-11-30T03:57:12.895542+00:00",
+      "description": "Current-method seeded 100-row recovery and real named restore-point timeline.",
+      "phase": "current-browser-method",
+      "native_method": "488629fe683e3790d7f0d3f5c33824bd929b0c64dadfa85a76ea7ac814cbfaf3",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "record-comparison.jpg",
+      "bytes": 54811,
+      "sha256": "4a1c09a67321d70047e8b81d10f6310eb30ab45c51f51ce85a31db834cfd95eb",
+      "width": 1280,
+      "height": 720,
+      "file_saved_at_utc": "2026-11-30T03:50:23.449061+00:00",
+      "description": "Initial browser record inspector with original and restored values side by side.",
+      "phase": "initial-browser-method",
+      "native_method": "41179e6c4568a2c3f835e0d247cbb3b1a929620af0af361f03d778a28c372ab6",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "rejection-detail.jpg",
+      "bytes": 59329,
+      "sha256": "5d11b5c07c8add23f1bfe4b97329872a2807b06ae61bc36d16f79e84f79af943",
+      "width": 1265,
+      "height": 712,
+      "file_saved_at_utc": "2026-11-30T04:00:44.577802+00:00",
+      "description": "Current-method native rejection evidence and retained receipt inspection.",
+      "phase": "current-browser-method",
+      "native_method": "488629fe683e3790d7f0d3f5c33824bd929b0c64dadfa85a76ea7ac814cbfaf3",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "restored-rows.jpg",
+      "bytes": 73434,
+      "sha256": "efa8d06f7c1340745c49e5ba4c328fb48578ff9c5ff6268b5127cddc3a474efb",
+      "width": 1265,
+      "height": 712,
+      "file_saved_at_utc": "2026-11-30T03:49:06.428420+00:00",
+      "description": "Initial browser restore recovered 250 rows at the recorded pre-deletion point.",
+      "phase": "initial-browser-method",
+      "native_method": "41179e6c4568a2c3f835e0d247cbb3b1a929620af0af361f03d778a28c372ab6",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    },
+    {
+      "file": "source.jpg",
+      "bytes": 98189,
+      "sha256": "178ec90b0f6fc564156d0e02d73ea70e43ac82aaed7e78a9ec073fd4da22f305",
+      "width": 1280,
+      "height": 720,
+      "file_saved_at_utc": "2026-11-30T03:52:19.153234+00:00",
+      "description": "Original USGS source provenance, all six event types and authored-change scope.",
+      "phase": "initial-browser-method",
+      "native_method": "41179e6c4568a2c3f835e0d247cbb3b1a929620af0af361f03d778a28c372ab6",
+      "ui_sha256": {
+        "web/main.tsx": "3dbaf8f4ecde73a97e0d7630cc9c1e9acd3c362560bc302efd7321aeee150750",
+        "web/style.css": "e2232c94d66e6d6ecc0cfc7610d9bab156ced8558e3fdff76506a6a0e886d6e2",
+        "web/index.html": "c7ee4ef6d7877eea375131bd448690b3dd6769ec0b06fd8566bf101e2110086a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "8d7ef0a5-5a0a-4598-b39d-c4c0ac011547",
+  "title": "Full Stack Software Engineer - Postgres",
+  "employmentType": "FullTime",
+  "location": "United States",
+  "secondaryLocations": [
+    {
+      "location": "Canada",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "Ontario",
+          "addressCountry": "Canada",
+          "addressLocality": "Toronto"
+        }
+      }
+    },
+    {
+      "location": "United Kingdom",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "England",
+          "addressCountry": "United Kingdom",
+          "addressLocality": "London"
+        }
+      }
+    },
+    {
+      "location": "Australia",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "New South Wales",
+          "addressCountry": "Australia",
+          "addressLocality": "Sydney"
+        }
+      }
+    },
+    {
+      "location": "The Netherlands",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "Netherlands",
+          "addressCountry": "Netherlands",
+          "addressLocality": "Amsterdam"
+        }
+      }
+    },
+    {
+      "location": "India",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "India",
+          "addressCountry": "India",
+          "addressLocality": "Bengaluru"
+        }
+      }
+    }
+  ],
+  "publishedAt": "2026-10-06T19:40:21.969+00:00",
+  "isListed": true,
+  "isRemote": true,
+  "workplaceType": "Remote",
+  "jobUrl": "https://jobs.ashbyhq.com/clickhouse/8d7ef0a5-5a0a-4598-b39d-c4c0ac011547",
+  "applyUrl": "https://jobs.ashbyhq.com/clickhouse/8d7ef0a5-5a0a-4598-b39d-c4c0ac011547/application",
+  "employer": "ClickHouse",
+  "verified_at": "2026-11-30T02:54:28.048871+00:00",
+  "primary_api": "https://api.ashbyhq.com/posting-api/job-board/clickhouse",
+  "primary_response_sha256": "85eb72a2a2be3c88c12fabe57ef617166eedc3c103f8ab382301b5cfd9348d90",
+  "description_sha256": "82b3e6e2beb49a956eeb737c70715d71586cc42ae669ade8fb2aa59ec1bf094b",
+  "experience": "1\u20134 years of frontend or full-stack experience.",
+  "verification": "Exact posting found in the official Ashby public job-board API, listed and remote at retrieval. Canada is an explicit secondary location with Toronto metadata. Direct employer page requires JavaScript; primary indexed text also retrieved. No application submitted.",
+  "project_mapping": [
+    "React/TypeScript interfaces for database backup and recovery diagnostics.",
+    "Backend APIs, bounded local native execution and accessible database-operation workflows.",
+    "Actual PostgreSQL backups/restores with independently checked records, not a managed cloud service or employer work."
+  ]
+}

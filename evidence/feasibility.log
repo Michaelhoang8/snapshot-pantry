@@ -1,0 +1,34 @@
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start.... done
+server started
+CREATE TABLE
+CREATE TABLE
+COPY 11489
+BEGIN
+INSERT 0 1
+COMMIT
+BEGIN
+INSERT 0 1
+COMMIT
+waiting for server to start.... done
+server started
+waiting for server to promote.... done
+server promoted
+waiting for server to shut down.... done
+server stopped
+waiting for server to start.... done
+server started
+waiting for server to promote.... done
+server promoted
+waiting for server to shut down.... done
+server stopped
+waiting for server to start.... done
+server started
+waiting for server to promote.... done
+server promoted
+waiting for server to shut down.... done
+server stopped
+waiting for server to shut down.... done
+server stopped
+Probe completed: manifest verification and three actual named-target restores.

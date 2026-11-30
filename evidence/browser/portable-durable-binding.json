@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-11-30T04:01:44.649871+00:00",
+  "sqlite_backup_sha256": "a873131c161e1a73d34ac5a7f6e463d93c80fdf5e8f7a05311b64902db4a0d78",
+  "sqlite_backup_bytes": 122880,
+  "checks": [
+    {
+      "receipt": "portable-capture-receipt.json",
+      "receipt_sha256": "3b2a09b9557e29d387a5614b8f28987b5dca4322b7220232cfb16c9e755bc589",
+      "job_id": "ab820b650ccb452aa5e6ab18d71e7923",
+      "state": "completed",
+      "manifest_sha256": "49a1b0ec122a88f390983c68e6ba65f3db7a77fa1cd48c836239c70c72a29962",
+      "durable_ledger_exact": true
+    },
+    {
+      "receipt": "portable-restore-receipt.json",
+      "receipt_sha256": "aa6ebc5434fd388ee6872b69e62f884804de1d822bf01bf87a5567a25d608279",
+      "job_id": "9af6a36f11844b89997082d58f444d12",
+      "state": "completed",
+      "manifest_sha256": "b8c8c7531f738e97ea96efb7a3479e4997b3128c0a0f014e998302bdd807b7cb",
+      "durable_ledger_exact": true
+    },
+    {
+      "receipt": "missing-wal-receipt.json",
+      "receipt_sha256": "7dfbe9c6d21fd2b4417a9d42c8fd01178ae5e9b278ef62b5f5516eee0be82f5b",
+      "job_id": "3f0f67071cb24aaaaeee99d80f3310d7",
+      "state": "rejected",
+      "manifest_sha256": "d93870d2ae6f793d4113935d930909ee85386bb633f1c524f1ad55d05bc21a45",
+      "durable_ledger_exact": true
+    },
+    {
+      "job_id": "2bebf1f909e94f30b4a18616f923d90e",
+      "state": "cancelled",
+      "manifest_sha256": null,
+      "durable_ledger_exact": true,
+      "scope": "Claimed Python worker cancelled before native launch, as established by the separately retained exact worker-result file."
+    }
+  ],
+  "scope": "Independent stdlib read-only online backup of the active demo workspace, then exact comparison of downloaded receipt payloads, requests, state, accepted manifest and ordered events. Only the new backup is changed to DELETE journal mode. Earlier snapshots and live source database are unchanged."
+}

@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "elapsed_seconds": 7.449,
+  "image": "postgres@sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763",
+  "native_versions": [
+    "postgres (PostgreSQL) 18.7 (Debian 18.7-1.pgdg12+5)",
+    "pg_basebackup (PostgreSQL) 18.7 (Debian 18.7-1.pgdg12+5)",
+    "pg_verifybackup (PostgreSQL) 18.7 (Debian 18.7-1.pgdg12+5)"
+  ],
+  "source_rows": 11489,
+  "checks": [
+    {
+      "target": "imported_baseline",
+      "rows": 11489,
+      "source_fields_exact": true,
+      "local_notes_exact": true,
+      "pause_status": {
+        "recovery": true,
+        "pause_state": "paused",
+        "replay_lsn": "0/1100090",
+        "rows": 11489
+      },
+      "promoted_timeline": 2
+    },
+    {
+      "target": "before_bulk_delete",
+      "rows": 11489,
+      "source_fields_exact": true,
+      "local_notes_exact": true,
+      "pause_status": {
+        "recovery": true,
+        "pause_state": "paused",
+        "replay_lsn": "0/110A7A8",
+        "rows": 11489
+      },
+      "promoted_timeline": 2
+    },
+    {
+      "target": "after_bulk_delete",
+      "rows": 11389,
+      "source_fields_exact": true,
+      "local_notes_exact": true,
+      "pause_status": {
+        "recovery": true,
+        "pause_state": "paused",
+        "replay_lsn": "0/1148690",
+        "rows": 11389
+      },
+      "promoted_timeline": 2
+    }
+  ],
+  "files": {
+    "output/backup_manifest.json": "c29f9280f523a864fab939f2f17de90b9d6502ec63532b4b550bb16f4d8fe36a",
+    "output/base-and-wal.tar.gz": "848b52439e26f2bb39ccf83047635896a856365c25e521c7035f6ba56244488f",
+    "output/basebackup.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output/import-count.txt": "5a54efd44ec8b34c06223a7cbaa077de7058fa3ac5895b11873c922627ae71e6",
+    "output/initdb.log": "e0b728c2452e85b595f9451a80335915d93b8142182a8e2fbf5c3a61a5dc6e28",
+    "output/original-after.csv": "c4b0c0333c2c5c31fffe94a985dc69eb3abd7f9e5d83394edcd7a35b2047d1de",
+    "output/primary-status.json": "5bacd48a2025637642bbc1799d420962d3c6b9ec9a706bfa625c709db7d7c69f",
+    "output/primary.log": "3b5b0d41897100764ef6f36263694d6bac94c6b683d685b388ad3b87e1fd6f9b",
+    "output/required-last-wal.txt": "3791f52334841f894192afb0b238749f4dce91cf7047189a49a450db3157aa51",
+    "output/restore-after_bulk_delete-status.json": "9c36b728226aacc6b4b9ffdfe78c4fb426a229d769d05a157154bdce8f43e259",
+    "output/restore-after_bulk_delete.log": "c1066995bb329e6ec28f769c5b1f12a16b4a740b295a25216440db8198005a77",
+    "output/restore-before_bulk_delete-status.json": "cdd07290655fcc883e8c0a9398fef43347a791312005ffcbaadbb66cf66b8572",
+    "output/restore-before_bulk_delete.log": "bd45e7d2a0527919e79e062566dcac3ab250d6c87df94a7bfd4081bc194bbe32",
+    "output/restore-imported_baseline-status.json": "b24a1c1dfc411df3989db894fc6a5c55b43a765f24c1996bdaa23521d67e3722",
+    "output/restore-imported_baseline.log": "43da7d967f13f42a622f5927ffa46e658c078bd51abdbb30f9551737f88ed89a",
+    "output/restore-points.csv": "0e274e690307bac062d5e36a962b5b9600822c6d70606037d73af6a2847ccfaf",
+    "output/restored-after_bulk_delete-timeline.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "output/restored-after_bulk_delete.csv": "c4b0c0333c2c5c31fffe94a985dc69eb3abd7f9e5d83394edcd7a35b2047d1de",
+    "output/restored-before_bulk_delete-timeline.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "output/restored-before_bulk_delete.csv": "20e854e5de4729bbce6051e713fca1eb82d9b55eabe83afc21f310583313977b",
+    "output/restored-imported_baseline-timeline.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "output/restored-imported_baseline.csv": "5e36ffd21a5ccbb4a7e8497eb807786eff907593b8e4cefb0466cfde504fe329",
+    "output/switch-wal.txt": "422a2a9d249b4499da9bbff9966b08ece1747c0694b5fd40f14a56e507d6fbfb",
+    "output/transactions.csv": "a82b38c16967166b485b28e8a0961f50160e3434e40b927cb32391534ec31097",
+    "output/verifybackup-after-restores.log": "9b05d10b5b9ef95da22f1093911c001e6b7c0bec96590501219b218697dc2f8e",
+    "output/verifybackup.log": "9b05d10b5b9ef95da22f1093911c001e6b7c0bec96590501219b218697dc2f8e",
+    "output/versions.txt": "6e05cab78a13b8c0fa56ff3e319324f6480ac4713185bd2c839a56bc3dff8a65",
+    "output/wal-inventory.txt": "2acb53b10aa232658c454d7f602e10e5eafb2e73a147d5f5c94f59d858d5122f"
+  },
+  "scope": "Actual isolated PostgreSQL base backup, pg_verifybackup, archived WAL, three named-point recoveries paused before promotion to timeline 2. Python independently compares each restored record with exact source CSV plus explicitly authored local notes/deletion. tmpfs feasibility probe; not persisted-disk or power-loss validation."
+}

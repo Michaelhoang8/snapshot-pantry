@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.gz binary
+*.zip binary
+*.jpg binary
+*.png binary
+*.ttf binary
+*.mp4 binary
+*.webm binary
+*.sqlite binary
+sources/*.csv -text -whitespace
+sources/*COPYRIGHT.txt -text -whitespace
+web/fonts/*OFL.txt -text -whitespace
+evidence/** -text -whitespace

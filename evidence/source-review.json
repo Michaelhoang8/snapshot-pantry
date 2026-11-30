@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "reviewed_at_utc": "2026-11-30T03:31:02.100298+00:00",
+  "reviewer": "analytics_engineering peer agent",
+  "scope": "Primary-source interpretation review plus independent stdlib CSV/datetime/Decimal/hash reading of exact original publisher bytes. Read source loader; imported no pantry helpers. No PostgreSQL/native restore, browser, live service or database mutation by this reviewer.",
+  "reviewed_sha256": {
+    "sources\\manifest.json": "975125ddd9296191f69b8cce87fb341933f6c54e26c437a5c294f74191144931",
+    "sources\\usgs-2026-10.csv": "257ee51ad8bd296c4d8961dae5078adcfa96f711b5e0c453c10d1fb536e89f01",
+    "sources\\count-before.txt": "8975ffb6740f7afc0b005d9b7b84e7dc539ca5f3e0f106c9a6141e1dafad3267",
+    "sources\\count-after.txt": "8975ffb6740f7afc0b005d9b7b84e7dc539ca5f3e0f106c9a6141e1dafad3267",
+    "pantry\\source.py": "5dbbafa94f69b1569d27a5402db9e21a16c3df23234f61ebb49730a9ca97ccc8"
+  },
+  "executed_source_checks": {
+    "rows": 11489,
+    "unique_ids": 11489,
+    "source_bytes": 2283524,
+    "source_sha256": "257ee51ad8bd296c4d8961dae5078adcfa96f711b5e0c453c10d1fb536e89f01",
+    "first_time": "2026-10-01T00:00:21.945Z",
+    "last_time": "2026-10-31T23:57:55.250Z",
+    "upper_boundary_rows": 0,
+    "all_occurrence_and_update_timestamps_explicit_utc": true,
+    "all_rows_ordered_in_half_open_october": true,
+    "types": {
+      "earthquake": 11212,
+      "quarry blast": 131,
+      "explosion": 91,
+      "ice quake": 50,
+      "other event": 3,
+      "landslide": 2
+    },
+    "status": {
+      "reviewed": 10263,
+      "automatic": 1226
+    },
+    "negative_magnitudes": 440,
+    "negative_depths": 337,
+    "blank_magnitudes": 0,
+    "before_and_after_counts": [
+      11489,
+      11489
+    ]
+  },
+  "primary_sources": [
+    {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "finding": "FDSN start/end query parameters are inclusive; UTC is the default unspecified timezone. The project explicitly applies a half-open October cutoff, with no upper-boundary row in these bytes. A single response below the20000-event bound avoids pagination, but separate counts do not establish a transactional publisher snapshot."
+    },
+    {
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php",
+      "finding": "Occurrence time differs from updated. Preferred catalog IDs/contributor values can change. Negative magnitude/depth values can be valid; blank uncertainty values are not zero. Returned types are not restricted to earthquakes unless explicitly filtered."
+    },
+    {
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php",
+      "finding": "Publisher CSV field definitions distinguish event type, magnitude type, network/source and review status; original strings and blank fields are retained."
+    },
+    {
+      "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "finding": "USGS-authored/produced data are U.S. public domain with credit requested. Marked third-party materials can retain separate terms; do not apply the app MIT licence to all contributor material or imply endorsement."
+    }
+  ],
+  "source_loader_review": "Exact CSV bytes are retained after manifest validation; original strings survive materialization. Ordered half-open UTC cohort, finite Decimal lexemes, coordinate ranges and duplicate IDs are checked. Authored local notes/deletions are labelled separately.",
+  "remaining_source_findings": [],
+  "limits": "These checks establish the frozen input contents and stated interpretation, not catalog completeness beyond the declared publisher response, seismic accuracy, independent earthquake occurrence truth, atomic remote acquisition or backup/restore correctness."
+}

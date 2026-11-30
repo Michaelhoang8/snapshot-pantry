@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "title": "USGS ComCat catalog events occurring in October 2026 UTC",
+  "attribution": "Source: U.S. Geological Survey, ComCat/FDSN Event Web Service",
+  "publisher": "U.S. Geological Survey",
+  "query": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2026-10-01T00:00:00Z&endtime=2026-11-01T00:00:00Z",
+  "retrieved_at": "2026-11-30T02:54:26.744051+00:00",
+  "csv": {
+    "file": "usgs-2026-10.csv",
+    "bytes": 2283524,
+    "sha256": "257ee51ad8bd296c4d8961dae5078adcfa96f711b5e0c453c10d1fb536e89f01"
+  },
+  "rows": 11489,
+  "acquisition": {
+    "publisher_count_before": 11489,
+    "publisher_count_after": 11489,
+    "csv_rows": 11489,
+    "half_open_rows": 11489,
+    "excluded_upper_boundary_ids": [],
+    "types": {
+      "earthquake": 11212,
+      "explosion": 91,
+      "ice quake": 50,
+      "landslide": 2,
+      "other event": 3,
+      "quarry blast": 131
+    },
+    "first_time": "2026-10-01T00:00:21.945Z",
+    "last_time": "2026-10-31T23:57:55.250Z",
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "depth",
+      "mag",
+      "magType",
+      "nst",
+      "gap",
+      "dmin",
+      "rms",
+      "net",
+      "id",
+      "updated",
+      "place",
+      "type",
+      "horizontalError",
+      "depthError",
+      "magError",
+      "magNst",
+      "status",
+      "locationSource",
+      "magSource"
+    ],
+    "null_fields": {
+      "time": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "depth": 0,
+      "mag": 0,
+      "magType": 0,
+      "nst": 0,
+      "gap": 1,
+      "dmin": 2,
+      "rms": 0,
+      "net": 0,
+      "id": 0,
+      "updated": 0,
+      "place": 1,
+      "type": 0,
+      "horizontalError": 293,
+      "depthError": 59,
+      "magError": 24,
+      "magNst": 2,
+      "status": 0,
+      "locationSource": 0,
+      "magSource": 0
+    },
+    "scope": "Frozen single response; count calls are separate and do not establish atomic publisher snapshot. Original source fields retained, authored mutations are separate.",
+    "job_found_in_official_api": true,
+    "job_api_fields": [
+      "id",
+      "title",
+      "department",
+      "team",
+      "employmentType",
+      "location",
+      "secondaryLocations",
+      "publishedAt",
+      "isListed",
+      "isRemote",
+      "workplaceType",
+      "address",
+      "jobUrl",
+      "applyUrl",
+      "descriptionHtml",
+      "descriptionPlain"
+    ]
+  },
+  "publisher_responses": [
+    {
+      "file": "count-before.txt",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=2026-10-01T00:00:00Z&endtime=2026-11-01T00:00:00Z",
+      "status": 200,
+      "retrieved_at": "2026-11-30T02:54:25.546141+00:00",
+      "bytes": 5,
+      "sha256": "8975ffb6740f7afc0b005d9b7b84e7dc539ca5f3e0f106c9a6141e1dafad3267"
+    },
+    {
+      "file": "usgs-2026-10.csv",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc&starttime=2026-10-01T00:00:00Z&endtime=2026-11-01T00:00:00Z",
+      "status": 200,
+      "retrieved_at": "2026-11-30T02:54:26.744051+00:00",
+      "bytes": 2283524,
+      "sha256": "257ee51ad8bd296c4d8961dae5078adcfa96f711b5e0c453c10d1fb536e89f01"
+    },
+    {
+      "file": "count-after.txt",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=2026-10-01T00:00:00Z&endtime=2026-11-01T00:00:00Z",
+      "status": 200,
+      "retrieved_at": "2026-11-30T02:54:27.077636+00:00",
+      "bytes": 5,
+      "sha256": "8975ffb6740f7afc0b005d9b7b84e7dc539ca5f3e0f106c9a6141e1dafad3267"
+    }
+  ],
+  "time_scope": {
+    "start_inclusive": "2026-10-01T00:00:00Z",
+    "end_exclusive": "2026-11-01T00:00:00Z",
+    "publisher_end_parameter_is_inclusive": true,
+    "excluded_upper_boundary_ids": []
+  },
+  "terms": {
+    "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "summary": "USGS-authored or produced data are U.S. public domain; credit is requested. Marked third-party materials may have separate terms. Contributor fields are preserved; the application MIT licence does not relabel source data or contributors."
+  },
+  "documentation": [
+    "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php",
+    "https://earthquake.usgs.gov/data/comcat/data-eventterms.php"
+  ],
+  "limits": [
+    "One frozen response with matching separate before/after count calls; no publisher-transactional snapshot claim.",
+    "All six returned event types are retained; not every record is an earthquake.",
+    "Preferred catalog/contributor values may later change; updated is distinct from occurrence time.",
+    "Negative magnitudes/depths and empty fields remain unchanged strings in source_record.",
+    "Local notes, rollback and bulk deletion are authored working-copy transactions, never reported as USGS updates."
+  ]
+}
