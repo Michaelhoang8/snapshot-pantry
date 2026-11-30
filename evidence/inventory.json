@@ -1,6 +1,6 @@
 {
   "schema": "pantry-publication-inventory/v1",
-  "checked_at": "2026-11-30T04:26:50.690615+00:00",
+  "checked_at": "2026-11-30T04:29:52.716046+00:00",
   "method": {
     "schema": "pantry-method/v1",
     "id": "488629fe683e3790d7f0d3f5c33824bd929b0c64dadfa85a76ea7ac814cbfaf3",
@@ -128,8 +128,8 @@
       "sha256": "28d889cd35a4de8c6fbde444872fb264640cfdfc58e865751b5403f0da2ced1b"
     },
     "docs/CI.md": {
-      "bytes": 5007,
-      "sha256": "c7d039932ff283dbdeda61144894fa5b660b8d206dd4a1840749dc1eb41d701c"
+      "bytes": 5464,
+      "sha256": "72d8dd95ed6461a40b6f90be140f6550817abd20050320ee6140fe8db5a72ffd"
     },
     "docs/INTERVIEW.md": {
       "bytes": 4321,
@@ -998,6 +998,10 @@
     "evidence/ci/46352968552/windows-contracts.log": {
       "bytes": 20370,
       "sha256": "87a16dfa866a84d1571cf1f2da687a66ceb347fb0eec4465e5d1fdb769ea3bcd"
+    },
+    "evidence/ci/46353354679-run.json": {
+      "bytes": 9643,
+      "sha256": "8b6d2cd7ea23b548e47214441419eb61be2eb332d39207055137e0ea79f265e4"
     },
     "evidence/ci-retention-followup.json": {
       "bytes": 1936,
