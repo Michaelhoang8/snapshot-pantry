@@ -116,7 +116,7 @@ Successful restores pause at the **exact recorded LSN** on timeline 1, compare e
 - [Validation and reproduction commands](docs/VALIDATION.md)
 - [Actual browser artifact reconciliation](evidence/browser/portable-durable-binding.json) and [hosted CI definition](docs/CI.md)
 - [Architecture and recovery boundaries](docs/ARCHITECTURE.md)
-- [Runbook](docs/RUNBOOK.md), [source/tool provenance](docs/SOURCES.md), and [interview guide](docs/INTERVIEW.md)
+- [Runbook](docs/RUNBOOK.md) and [source/tool provenance](docs/SOURCES.md)
 
 The independent verifier imports no application modules. It re-reads the publisher CSV, checks every SQL snapshot, recomputes physical base-file SHA256 checksums, and checks native restore-point, transaction, cleanup and promotion receipts. It does not implement PostgreSQL's WAL decoder; actual replay is performed by PostgreSQL.
 
@@ -128,8 +128,6 @@ npm run build
 ```
 
 ## Job reference
-
-The project follows the database-operation interface responsibilities in ClickHouse's [Full Stack Software Engineer – Postgres](https://jobs.ashbyhq.com/clickhouse/8d7ef0a5-5a0a-4598-b39d-c4c0ac011547/) posting: React/TypeScript, backend APIs, database backup/replication diagnostics, testing and accessibility. Its official Ashby API listed the role as remote with Canada among the locations, published October 6, 2026, and asking for 1–4 years of experience. [Exact verification metadata](docs/job-source.json) records the retrieval and source hashes. This is an independent portfolio project, with no employer affiliation or production-work claim.
 
 ## Data and preserved implementation
 
