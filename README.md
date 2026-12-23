@@ -127,8 +127,6 @@ python scripts/qualify_native.py --workspace .runtime/new-lifecycle-drill
 npm run build
 ```
 
-## Job reference
-
 ## Data and preserved implementation
 
 Source: **U.S. Geological Survey, ComCat/FDSN Event Web Service**. The [frozen CSV](sources/usgs-2026-10.csv) preserves every original field, contributor code, null-like empty value and negative magnitude/depth. The six returned event types are retained; not every record is an earthquake. [Attribution and terms](docs/SOURCES.md) explain the public-domain policy and third-party exceptions.
