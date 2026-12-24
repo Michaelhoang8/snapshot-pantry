@@ -128,8 +128,8 @@
       "sha256": "28d889cd35a4de8c6fbde444872fb264640cfdfc58e865751b5403f0da2ced1b"
     },
     "docs/CI.md": {
-      "bytes": 5464,
-      "sha256": "72d8dd95ed6461a40b6f90be140f6550817abd20050320ee6140fe8db5a72ffd"
+      "bytes": 5463,
+      "sha256": "d5869b46e010de15a406725a112527f4d06dd53eb8db33ca27f554593ab98f53"
     },
     "docs/LINUX-PERMISSIONS.md": {
       "bytes": 2408,
@@ -172,8 +172,8 @@
       "sha256": "664d43d025ac356686e95b2ca247dff4199644c49dff7a1d8f3f7058e6c02406"
     },
     "docs/screenshots/manifest.json": {
-      "bytes": 15107,
-      "sha256": "f27e25e887f872d17f9bc1f0163a6c68337e97781c1bbc8cc4c01fdf9efa690c"
+      "bytes": 15098,
+      "sha256": "93a695b14a66000f3fa90cba65f848f4b2414259495fe5356d13a286828ab33b"
     },
     "docs/screenshots/missing-wal.jpg": {
       "bytes": 69354,
@@ -320,12 +320,12 @@
       "sha256": "2b7511f8ae4e9a1b2773fd2a7bb9c9a2e838c64fdf8eb4a324f2ef0b05a1d497"
     },
     "evidence/browser-session.json": {
-      "bytes": 2651,
-      "sha256": "295628f54636d2d9a393167f235051c889f2fe5feae5fb005c8d9d379bf8a016"
+      "bytes": 2632,
+      "sha256": "016641b0b4f4c66cdc79a90b564319fe7aead1c4a64be6ca8564a2539a776e00"
     },
     "evidence/checks.json": {
-      "bytes": 3491,
-      "sha256": "28e3414387f2b2b0ba3c0a783b2b6c69dc96c424874dd1574eb669702e043860"
+      "bytes": 3497,
+      "sha256": "bc4a72ebdadd07a1dcde6f5a1190c1ad8f4d75e9eb357cb266fcc69b81c8c379"
     },
     "evidence/ci/46351924911/artifact-members.json": {
       "bytes": 4713,
@@ -1456,8 +1456,8 @@
       "sha256": "ef1d7b83cd3331be6d574ca7d54e026a69b14ad1e4b3d9fed2ae50aafd86d9c4"
     },
     "scripts/verify_browser.py": {
-      "bytes": 9487,
-      "sha256": "7e5027972d276f55a93634797107b7766cf5f58180d3ef1262e762020cfb9fca"
+      "bytes": 9474,
+      "sha256": "c73977503aa85eb28511ae7051bcf1eb4b8a0848eca24f4b0a4af5255bb6184b"
     },
     "scripts/verify_browser_ledger.py": {
       "bytes": 4632,

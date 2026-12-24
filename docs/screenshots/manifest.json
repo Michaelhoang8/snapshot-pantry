@@ -1,7 +1,7 @@
 {
   "schema": "pantry-browser-captures/v1",
   "recorded_at": "2026-11-30T04:08:47.143482+00:00",
-  "capture_method": "Actual root CUA browser screenshots saved as returned JPEG bytes; no generated UI mockups or image edits. Image pixel dimensions are authoritative; desktop used the normal browser viewport, not an asserted override.",
+  "capture_method": "Actual browser screenshots saved as returned JPEG bytes; no generated UI mockups or image edits. Image pixel dimensions are authoritative; desktop used the normal browser viewport, not an asserted override.",
   "chronology": "Seven initial-method screenshots remain unchanged after the Linux output-permission fix. Main UI source did not change across that native fix. Ten later captures show the current native method or separately preserved legacy engine. Two pre-grid-fix legacy screenshots remain under evidence/ui and are not relabelled as fixed.",
   "root_observations": {
     "main_mobile_document_client_width": 375,

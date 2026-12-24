@@ -56,9 +56,9 @@
     "tests/test_oracle.py": "c08117f3083048a47f4145b98680231d94f6a443ab8a096a22e77d394271847e",
     "scripts/verify_recovery.py": "65d21e487f46d2304ba49ae6da5b6a6fd493c79948e7c2d71db56cfe3a6feb26",
     "scripts/qualify_native.py": "d522d30249f37549b75dad43ff37ebcc7890adbab3c6c9dbf279d09de1836855",
-    "scripts/verify_browser.py": "7e5027972d276f55a93634797107b7766cf5f58180d3ef1262e762020cfb9fca"
+    "scripts/verify_browser.py": "c73977503aa85eb28511ae7051bcf1eb4b8a0848eca24f4b0a4af5255bb6184b"
   },
   "native_evidence": "native-portable/index.json",
   "lifecycle_evidence": "lifecycle-portable/qualification.json",
-  "browser_harness_followup": "Added hosted desktop legacy main-width assertion after actual root CUA found banner grid displacement; syntax checked only locally."
+  "browser_harness_followup": "Added hosted desktop legacy main-width assertion after actual browser review found banner grid displacement; syntax checked only locally."
 }

@@ -1,6 +1,6 @@
 {
   "schema": "pantry-actual-browser-session/v1",
-  "reported_by": "Root agent performing local CUA actions; independently reconciled artifacts by event_platform",
+  "reported_by": "Local browser review; independently reconciled artifacts by event_platform",
   "initial_method": "41179e6c4568a2c3f835e0d247cbb3b1a929620af0af361f03d778a28c372ab6",
   "current_method": "488629fe683e3790d7f0d3f5c33824bd929b0c64dadfa85a76ea7ac814cbfaf3",
   "actions": [

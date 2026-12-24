@@ -11,7 +11,7 @@ import time
 
 if os.environ.get("CI", "").lower() != "true":
     raise SystemExit(
-        "Hosted CI only. Local browser QA belongs to the root CUA session."
+        "Hosted CI only. Local browser QA is done separately."
     )
 
 from playwright.sync_api import expect, sync_playwright  # noqa: E402
