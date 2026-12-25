@@ -39,6 +39,11 @@ const faultNames: Record<Fault, string> = {
 };
 const format = (value: number) => new Intl.NumberFormat('en-CA').format(value);
 const clock = (value: string) => new Date(value).toISOString().slice(11, 23) + ' UTC';
+const words: Record<string, string> = {
+  'Captured current': 'Before restoring',
+  'Restored target': 'After restoring',
+};
+const say = (label: string) => words[label] || label;
 const completed = (job: Job | null) => job && ['completed', 'rejected'].includes(job.state);
 
 function Dialog({
@@ -674,8 +679,8 @@ function App() {
                     <th>Earthquake</th>
                     <th>When (UTC)</th>
                     <th>Magnitude</th>
-                    <th>{page?.labels[0] || 'Original'}</th>
-                    <th>{page?.labels[1] || 'Restored'}</th>
+                    <th>{say(page?.labels[0] || 'Original')}</th>
+                    <th>{say(page?.labels[1] || 'Restored')}</th>
                     <th>
                       <span className="sr-only">Selection</span>
                     </th>
@@ -763,7 +768,7 @@ function App() {
       </footer>
       {dialog === 'row' && currentRow && page && (
         <Dialog title={`Record ${currentRow.id}`} close={() => setDialog(null)} wide>
-          <RowInspector row={currentRow} labels={page.labels} />
+          <RowInspector row={currentRow} labels={page.labels.map(say) as [string, string]} />
         </Dialog>
       )}
       {(dialog === 'capture' || dialog === 'restore') && (

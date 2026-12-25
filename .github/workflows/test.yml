@@ -79,19 +79,6 @@ jobs:
       - run: python -m pip install playwright==1.58.0
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/verify_browser.py
-      - name: TEMP pictures
-        if: always()
-        run: |
-          pip install pillow
-          python - <<'PY'
-          import base64, io
-          from PIL import Image
-          for n in ("captured-history", "restored-records", "new-capture", "mobile", "legacy"):
-              try: i = Image.open(f".runtime/browser-evidence/{n}.png").convert("RGB")
-              except Exception as e: print(e); continue
-              i = i.crop((0, 0, i.width, min(i.height, 1500)))
-              b = io.BytesIO(); i.save(b, "JPEG", quality=85); print("PIC", n, base64.b64encode(b.getvalue()).decode())
-          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
