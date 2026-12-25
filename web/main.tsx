@@ -17,25 +17,25 @@ import type {
 import './style.css';
 
 const targetNames: Record<Target, string> = {
-  imported_baseline: 'Imported baseline',
-  before_bulk_delete: 'Before bulk deletion',
-  after_bulk_delete: 'After bulk deletion',
+  imported_baseline: 'Just the originals',
+  before_bulk_delete: 'Right before the deletion',
+  after_bulk_delete: 'After the deletion',
 };
 const states: Record<string, string> = {
   queued: 'Queued',
   running: 'Running',
   cancelling: 'Cancelling',
   cancelled: 'Cancelled',
-  completed: 'Verified',
-  rejected: 'Rejected',
+  completed: 'Worked',
+  rejected: 'Didn’t work',
   failed: 'Failed',
   interrupted: 'Interrupted',
 };
 const faultNames: Record<Fault, string> = {
-  none: 'No introduced fault',
-  'corrupt-backup': 'Corrupt a copied backup file',
-  'missing-wal': 'Withhold the target WAL segment',
-  'unreachable-target': 'Request an unrecorded restore point',
+  none: 'Nothing goes wrong',
+  'corrupt-backup': 'The copy is damaged',
+  'missing-wal': 'Some of the changes are missing',
+  'unreachable-target': 'Ask for a moment that was never marked',
 };
 const format = (value: number) => new Intl.NumberFormat('en-CA').format(value);
 const clock = (value: string) => new Date(value).toISOString().slice(11, 23) + ' UTC';
@@ -97,10 +97,10 @@ function Timeline({
 }) {
   const points = report?.points || [];
   return (
-    <section className="recovery-stage" aria-label="Recorded recovery timeline">
+    <section className="recovery-stage" aria-label="Moments you can go back to">
       <div className="stage-heading">
-        <span>Physical backup & archived WAL</span>
-        <span className="mono">Timeline {report?.primary?.timeline_id || '—'}</span>
+        <span>The full copy, then every change after it</span>
+        <span className="mono">PostgreSQL 18.7</span>
       </div>
       <div className="recovery-track">
         <div className="backup-anchor">
@@ -109,8 +109,8 @@ function Timeline({
             <i />
             <i />
           </span>
-          <strong>Base backup</strong>
-          <span>{report?.backup ? 'SHA256 manifest verified' : 'Create a capture to begin'}</span>
+          <strong>Full copy</strong>
+          <span>{report?.backup ? 'Checked, and it’s good' : 'Make one to begin'}</span>
         </div>
         <div className="point-track">
           <div className="track-line" aria-hidden="true" />
@@ -129,44 +129,43 @@ function Timeline({
             >
               <span className="point-stem" aria-hidden="true" />
               <span className="point-time mono" title={point.observed_at}>
-                {point.observed_at ? clock(point.observed_at) : 'Not captured'}
+                {point.observed_at ? clock(point.observed_at) : 'Not yet'}
               </span>
               <strong>{targetNames[point.name]}</strong>
               <span>{point.rows === undefined ? '—' : `${format(point.rows)} rows`}</span>
-              <code>{point.lsn || 'No LSN'}</code>
+              <code>{point.lsn || '—'}</code>
               <span className="point-context">
                 {index === 0
-                  ? 'Source import'
+                  ? 'All 11,489 records go in'
                   : index === 1
-                    ? '5 local notes · 7-row rollback'
-                    : 'Authored committed deletion'}
+                    ? '5 notes added'
+                    : 'Records deleted on purpose'}
               </span>
             </button>
           ))}
         </div>
       </div>
       <div className="wal-heading">
-        <span>Archived segments</span>
+        <span>Written-down changes</span>
         <span>
-          Ordered by WAL position · {report?.primary?.wal_segment_size || '1 MB'} per segment
+          In order, up to 1 MB each
         </span>
       </div>
-      <ol className="wal-strip" aria-label="Retained WAL files">
+      <ol className="wal-strip" aria-label="Files of written-down changes">
         {(report?.wal || []).map((item) => (
           <li
             key={item.file}
             className={item.kind === 'history' ? 'history-file' : ''}
             title={`${item.file} · ${format(item.bytes)} bytes`}
           >
-            <span>{item.kind === 'history' ? 'Backup history' : item.file.slice(-8)}</span>
+            <span>{item.kind === 'history' ? 'Copy made' : item.file.slice(-8)}</span>
             <i aria-hidden="true" />
           </li>
         ))}
       </ol>
       {!report && (
         <p className="stage-empty">
-          The captured timeline will contain actual PostgreSQL restore-point LSNs and archived
-          files.
+          Once you make a copy, the moments you can go back to show up here.
         </p>
       )}
     </section>
@@ -175,22 +174,22 @@ function Timeline({
 
 function RowInspector({ row, labels }: { row: PairedRow; labels: [string, string] }) {
   const fields: [string, string][] = [
-    ['time', 'Occurrence (UTC)'],
-    ['type', 'Catalog type'],
+    ['time', 'When (UTC)'],
+    ['type', 'Type'],
     ['mag', 'Magnitude'],
-    ['magType', 'Magnitude type'],
+    ['magType', 'Kind of magnitude'],
     ['depth', 'Depth (km)'],
     ['latitude', 'Latitude (°)'],
     ['longitude', 'Longitude (°)'],
-    ['place', 'Publisher location'],
-    ['updated', 'Publisher updated (UTC)'],
-    ['status', 'Publisher review status'],
+    ['place', 'Place'],
+    ['updated', 'Last updated (UTC)'],
+    ['status', 'Checked by a person'],
     ['net', 'Network'],
     ['locationSource', 'Location source'],
     ['magSource', 'Magnitude source'],
   ];
   return (
-    <section className="row-inspector" aria-label="Selected row comparison">
+    <section className="row-inspector" aria-label="One record, before and after">
       <div className="inspector-heading">
         <h3>
           Record <code>{row.id}</code>
@@ -212,16 +211,15 @@ function RowInspector({ row, labels }: { row: PairedRow; labels: [string, string
                   </div>
                 ))}
                 <div className="local-note">
-                  <dt>Authored local note</dt>
+                  <dt>Note</dt>
                   <dd>{value.local_note || 'None'}</dd>
                 </div>
               </dl>
             ) : (
               <div className="absent-record">
-                <strong>Record absent</strong>
+                <strong>Not there</strong>
                 <p>
-                  This working copy does not contain the event ID. The original publisher source is
-                  retained separately.
+                  This copy of the database doesn’t have it.
                 </p>
               </div>
             )}
@@ -245,7 +243,7 @@ function App() {
   >(null);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
-  const [title, setTitle] = useState('October catalog / recovery rehearsal');
+  const [title, setTitle] = useState('October earthquakes');
   const [deleteCount, setDeleteCount] = useState(100);
   const [fault, setFault] = useState<Fault>('none');
   const [page, setPage] = useState<RowPage | null>(null);
@@ -440,14 +438,14 @@ function App() {
   }
 
   function openRestore() {
-    setTitle(`${targetNames[target]} / test restore`);
+    setTitle(`Practice restore: ${targetNames[target].toLowerCase()}`);
     setFault('none');
     setMessage('');
     setDialog('restore');
   }
   const point = capture?.report?.points?.find((item) => item.name === target);
   const currentRow = page?.rows.find((row) => row.id === rowId);
-  const status = job ? states[job.state] || job.state : 'No capture';
+  const status = job ? states[job.state] || job.state : 'Nothing yet';
   const activePhase = job?.progress?.at(-1)?.phase.replaceAll('_', ' ');
 
   return (
@@ -456,49 +454,49 @@ function App() {
         <a className="wordmark" href="/">
           Snapshot Pantry
         </a>
-        <span className="product-kind">PostgreSQL recovery</span>
+        <span className="product-kind">Backups</span>
         <div className="header-actions">
           <button onClick={() => setDialog('source')} className="quiet">
-            Source & scope
+            About the data
           </button>
           <a href="/legacy/" className="quiet-link">
-            File snapshots
+            File copies
           </a>
         </div>
       </header>
       <main>
         <section className="study-heading">
           <div>
-            <span className="eyebrow">USGS ComCat · October 2026 UTC</span>
-            <h1>{job?.payload.specification.title || 'Recovery rehearsal'}</h1>
+            <span className="eyebrow">Real earthquakes, October 2026</span>
+            <h1>{job?.payload.specification.title || 'Backups and practice restores'}</h1>
           </div>
           <button
             className="primary"
             disabled={busy}
             onClick={() => {
-              setTitle('October catalog / recovery rehearsal');
+              setTitle('October earthquakes');
               setMessage('');
               setDialog('capture');
             }}
           >
-            New capture
+            Make a copy
           </button>
         </section>
         <div className="study-controls">
           <label>
-            Study history
+            Everything so far
             <select
-              aria-label="Study history"
+              aria-label="Everything so far"
               disabled={busy}
               value={selected}
               onChange={(event) => choose(event.target.value)}
             >
               <option value="" disabled>
-                Select a capture or restore
+                Pick one
               </option>
               {jobs.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.payload.specification.title} · {states[item.state]}
+                  {item.payload.specification.title}, {states[item.state].toLowerCase()}
                 </option>
               ))}
             </select>
@@ -510,12 +508,12 @@ function App() {
             <span className="mono">
               {activePhase ||
                 (job?.report
-                  ? `${job.report.native.elapsed_seconds.toFixed(2)} s native execution`
+                  ? `${job.report.native.elapsed_seconds.toFixed(2)} seconds`
                   : '')}
             </span>
             {job && ['queued', 'running'].includes(job.state) && (
               <button className="danger quiet" onClick={cancel} disabled={busy}>
-                Cancel job
+                Stop
               </button>
             )}
           </div>
@@ -533,18 +531,18 @@ function App() {
         <Timeline report={capture?.report} target={target} select={setTarget} />
         <div className="target-bar">
           <div>
-            <span className="eyebrow">Selected recovery point</span>
+            <span className="eyebrow">Go back to</span>
             <strong>{targetNames[target]}</strong>
             <span>
               {point
-                ? `${format(point.rows)} recorded rows · ${point.notes} local notes · LSN ${point.lsn}`
-                : `${format(source?.rows || 0)} frozen source records available`}
+                ? `${format(point.rows)} records, ${point.notes} notes`
+                : `${format(source?.rows || 0)} records ready to go in`}
             </span>
           </div>
           <div className="target-actions">
             {job && completed(job) && (
               <button className="quiet" onClick={() => setDialog('artifacts')}>
-                Inspect artifacts
+                See the details
               </button>
             )}
             <button
@@ -552,60 +550,58 @@ function App() {
               disabled={!capture?.report || capture.state !== 'completed' || busy}
               onClick={openRestore}
             >
-              Test restore
+              Try restoring
             </button>
           </div>
         </div>
         {job?.report?.rejection && (
           <section className="rejection">
-            <span className="status rejected">Restore rejected</span>
+            <span className="status rejected">The restore didn’t work</span>
             <h2>
               {job.report.fault === 'corrupt-backup'
-                ? 'Backup verification failed'
-                : 'The recovery target was not reached'}
+                ? 'The copy is damaged'
+                : 'It couldn’t get to that moment'}
             </h2>
             <p>{job.report.rejection}</p>
             <p className="muted">
-              The fault affected an isolated copy. The accepted capture remains unchanged.
+              Only a spare was damaged. The real copy is fine.
             </p>
           </section>
         )}
         {job?.report?.outcome === 'restored' && (
           <div className="restore-proof">
             <strong>
-              {format(job.report.comparison!.recovered_rows)} rows recovered into this test restore
+              {format(job.report.comparison!.recovered_rows)} records came back
             </strong>
-            <span>Paused at {job.report.recovery!.replay_lsn}</span>
-            <span>Promoted to timeline {job.report.promoted!.timeline_id}</span>
-            <span>Exact source and local-note checks passed</span>
+                                    <span>Every record and note was checked and matches</span>
           </div>
         )}
         <div className="section-toolbar">
-          <div role="tablist" aria-label="Study evidence">
+          <div role="tablist" aria-label="Views">
             <button role="tab" aria-selected={tab === 'rows'} onClick={() => setTab('rows')}>
-              Row comparison
+              Compare records
             </button>
             <button
               role="tab"
               aria-selected={tab === 'activity'}
               onClick={() => setTab('activity')}
             >
-              Execution history
+              What happened
             </button>
           </div>
           {job && completed(job) && (
             <div className="export-links">
               <a href={`/api/jobs/${job.id}/receipt`} download>
-                Receipt JSON
+                Summary file
               </a>
               <a href={`/api/jobs/${job.id}/archive`} download>
-                Evidence ZIP
+                Everything as a ZIP
               </a>
             </div>
           )}
         </div>
         {tab === 'activity' ? (
-          <section className="execution" aria-label="Execution history">
+          <section className="execution" aria-label="What happened">
             {job?.events?.map((event) => (
               <div className="execution-event" key={event.sequence}>
                 <time className="mono">{clock(event.at)}</time>
@@ -619,12 +615,12 @@ function App() {
               </div>
             ))}
             <p className="scope-note">
-              Database commits and artifact acceptance are separate boundaries. Accepted packages
-              are reconciled after an interrupted owner; unaccepted partial output stays in staging.
+              If something stops halfway, the half-finished result is set aside and never counted as
+              a good copy.
             </p>
           </section>
         ) : (
-          <section className="comparison" aria-label="Original and restored row comparison">
+          <section className="comparison" aria-label="Records before and after">
             <div className="comparison-controls">
               <label>
                 Rows
@@ -635,8 +631,8 @@ function App() {
                     setOffset(0);
                   }}
                 >
-                  <option value="changed">Different rows</option>
-                  <option value="all">All rows</option>
+                  <option value="changed">Only what’s different</option>
+                  <option value="all">Everything</option>
                 </select>
               </label>
               <form
@@ -647,7 +643,7 @@ function App() {
                 }}
               >
                 <label>
-                  Event ID or location
+                  Search by place or ID
                   <input
                     value={searchDraft}
                     onChange={(event) => setSearchDraft(event.target.value)}
@@ -655,15 +651,15 @@ function App() {
                   />
                 </label>
                 <button type="submit" className="quiet">
-                  Find records
+                  Search
                 </button>
               </form>
               <span>
                 {page
-                  ? `${format(page.total)} matching rows`
+                  ? `${format(page.total)} records`
                   : completed(job)
-                    ? 'Reading verified rows…'
-                    : 'Rows appear after a verified native result'}
+                    ? 'Loading…'
+                    : 'Records show up once a copy or restore works'}
               </span>
             </div>
             {rowsError && (
@@ -675,8 +671,8 @@ function App() {
               <table>
                 <thead>
                   <tr>
-                    <th>Catalog event</th>
-                    <th>Occurrence (UTC)</th>
+                    <th>Earthquake</th>
+                    <th>When (UTC)</th>
                     <th>Magnitude</th>
                     <th>{page?.labels[0] || 'Original'}</th>
                     <th>{page?.labels[1] || 'Restored'}</th>
@@ -692,7 +688,7 @@ function App() {
                       <tr key={row.id} className={row.id === rowId ? 'selected-row' : ''}>
                         <td>
                           <strong className="mono">{row.id}</strong>
-                          <span>{original.place || 'Location not supplied'}</span>
+                          <span>{original.place || 'No place given'}</span>
                         </td>
                         <td className="mono">{original.time.replace('T', ' ').replace('Z', '')}</td>
                         <td className="mono">
@@ -700,25 +696,25 @@ function App() {
                         </td>
                         <td>
                           <span className={row.left ? 'present' : 'absent'}>
-                            {row.left ? 'Present' : 'Absent'}
+                            {row.left ? 'There' : 'Gone'}
                           </span>
                         </td>
                         <td>
                           <span className={row.right ? 'present' : 'absent'}>
-                            {row.right ? 'Present' : 'Absent'}
+                            {row.right ? 'There' : 'Gone'}
                           </span>
                         </td>
                         <td>
                           <button
                             className="quiet"
                             aria-pressed={row.id === rowId}
-                            aria-label={`Inspect event ${row.id}`}
+                            aria-label={`Look at ${row.id}`}
                             onClick={() => {
                               setRowId(row.id);
                               setDialog('row');
                             }}
                           >
-                            Inspect
+                            Look
                           </button>
                         </td>
                       </tr>
@@ -730,8 +726,8 @@ function App() {
             {page && page.total === 0 && (
               <p className="empty-rows">
                 {job?.state === 'rejected'
-                  ? 'No restored rows were accepted for this rejected experiment.'
-                  : 'No rows match the current comparison filter.'}
+                  ? 'Nothing came back, so there’s nothing to compare.'
+                  : 'Nothing here.'}
               </p>
             )}
             {page && page.total > 25 && (
@@ -759,27 +755,27 @@ function App() {
         )}
       </main>
       <footer>
-        <span>Source: U.S. Geological Survey · {format(source?.rows || 0)} catalog records</span>
-        <span>Local notes, deletions and failure schedules are authored exercises.</span>
+        <span>Earthquakes from the U.S. Geological Survey</span>
+        <span>The notes, deletions and failures are made on purpose for practice.</span>
         <a href="https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits">
           Data terms
         </a>
       </footer>
       {dialog === 'row' && currentRow && page && (
-        <Dialog title={`Record comparison · ${currentRow.id}`} close={() => setDialog(null)} wide>
+        <Dialog title={`Record ${currentRow.id}`} close={() => setDialog(null)} wide>
           <RowInspector row={currentRow} labels={page.labels} />
         </Dialog>
       )}
       {(dialog === 'capture' || dialog === 'restore') && (
         <Dialog
-          title={dialog === 'capture' ? 'Capture a recovery history' : 'Test a named restore point'}
+          title={dialog === 'capture' ? 'Make a copy' : 'Try restoring'}
           close={() => {
             if (!busy) setDialog(null);
           }}
         >
           <form onSubmit={submit} className="task-form">
             <label>
-              Study title
+              Name
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
@@ -790,27 +786,27 @@ function App() {
             {dialog === 'capture' ? (
               <>
                 <label>
-                  Authored bulk deletion
+                  How many records get deleted
                   <select
                     value={deleteCount}
                     onChange={(event) => setDeleteCount(Number(event.target.value))}
                   >
-                    <option value={20}>20 working-copy rows</option>
-                    <option value={100}>100 working-copy rows</option>
-                    <option value={250}>250 working-copy rows</option>
+                    <option value={20}>20 records</option>
+                    <option value={100}>100 records</option>
+                    <option value={250}>250 records</option>
                   </select>
                 </label>
                 <ol className="protocol">
-                  <li>Import all {format(source?.rows || 0)} original catalog records.</li>
-                  <li>Take and verify a physical base backup.</li>
-                  <li>Commit five local notes; roll back a separate seven-row deletion.</li>
-                  <li>Commit the selected working-copy deletion and archive WAL.</li>
+                  <li>All {format(source?.rows || 0)} earthquakes go into a new database.</li>
+                  <li>A full copy is made and checked.</li>
+                  <li>Five notes are added, and one small deletion is undone.</li>
+                  <li>The records you chose are deleted. Every change is written down as it happens.</li>
                 </ol>
               </>
             ) : (
               <>
                 <label>
-                  Named restore point
+                  Go back to
                   <select
                     value={target}
                     onChange={(event) => setTarget(event.target.value as Target)}
@@ -823,7 +819,7 @@ function App() {
                   </select>
                 </label>
                 <label>
-                  Isolated fault
+                  What goes wrong
                   <select value={fault} onChange={(event) => setFault(event.target.value as Fault)}>
                     {Object.entries(faultNames).map(([key, value]) => (
                       <option value={key} key={key}>
@@ -833,8 +829,8 @@ function App() {
                   </select>
                 </label>
                 <p>
-                  Uses a copy of the accepted backup and archived WAL. A successful restore must
-                  pause at the recorded LSN and match every expected row before promotion.
+                  This works on a spare, so the real copy stays safe. It only counts as working if every
+                  record matches.
                 </p>
               </>
             )}
@@ -844,25 +840,24 @@ function App() {
               </p>
             )}
             <div className="resource-note">
-              One isolated PostgreSQL 18.7 container · 768 MiB · 1.5 CPU · no network or host
-              database ports
+              This starts a real PostgreSQL database in its own container, with no network.
             </div>
             <button className="primary" type="submit" disabled={busy}>
               {busy
-                ? 'Submitting…'
+                ? 'Starting…'
                 : dialog === 'capture'
-                  ? 'Start native capture'
-                  : 'Start native restore'}
+                  ? 'Make the copy'
+                  : 'Start the restore'}
             </button>
           </form>
         </Dialog>
       )}
       {dialog === 'source' && source && (
-        <Dialog title="Source & interpretation" close={() => setDialog(null)} wide>
+        <Dialog title="About the data" close={() => setDialog(null)} wide>
           <p>{source.attribution}</p>
           <dl className="source-details">
             <div>
-              <dt>Cohort</dt>
+              <dt>What</dt>
               <dd>{source.title}</dd>
             </div>
             <div>
@@ -870,22 +865,22 @@ function App() {
               <dd>{source.retrieved_at}</dd>
             </div>
             <div>
-              <dt>Exact CSV</dt>
+              <dt>File</dt>
               <dd>
                 {format(source.csv.bytes)} bytes ·{' '}
                 <a href="/api/source/csv" download>
-                  Download original CSV
+                  Download it
                 </a>
               </dd>
             </div>
             <div>
-              <dt>SHA256</dt>
+              <dt>Fingerprint</dt>
               <dd>
                 <code>{source.csv.sha256}</code>
               </dd>
             </div>
             <div>
-              <dt>Event types</dt>
+              <dt>Types</dt>
               <dd>
                 {Object.entries(source.acquisition.types).map(([kind, count]) => (
                   <span className="type-count" key={kind}>
@@ -901,28 +896,28 @@ function App() {
             ))}
           </ul>
           <p>{source.terms.summary}</p>
-          <a href={source.query}>Exact publisher query</a>
+          <a href={source.query}>Where it came from</a>
         </Dialog>
       )}
       {dialog === 'artifacts' && job?.report && (
-        <Dialog title="Native artifacts & receipt" close={() => setDialog(null)} wide>
+        <Dialog title="Details" close={() => setDialog(null)} wide>
           <div className="artifact-links">
             <a href={`/api/jobs/${job.id}/receipt`} download>
-              Download receipt JSON
+              Download the summary
             </a>
             <a href={`/api/jobs/${job.id}/archive`} download>
-              Download complete evidence ZIP
+              Download everything as a ZIP
             </a>
           </div>
           <dl className="source-details">
             <div>
-              <dt>Operation</dt>
+              <dt>What ran</dt>
               <dd>
                 {job.report.kind} · {job.report.outcome}
               </dd>
             </div>
             <div>
-              <dt>Native version</dt>
+              <dt>Version</dt>
               <dd>{job.report.versions[0]}</dd>
             </div>
             <div>
@@ -932,28 +927,28 @@ function App() {
               </dd>
             </div>
             <div>
-              <dt>Accepted manifest</dt>
+              <dt>Fingerprint of the result</dt>
               <dd>
                 <code>{job.manifest_sha}</code>
               </dd>
             </div>
             <div>
-              <dt>Native container</dt>
+              <dt>Container</dt>
               <dd>
                 <code>{job.report.native.container}</code>
               </dd>
             </div>
             <div>
-              <dt>Evidence</dt>
+              <dt>What’s inside</dt>
               <dd>
                 {job.report.kind === 'capture'
-                  ? 'Physical base backup, archived WAL, backup manifest, three SQL row snapshots and native logs.'
-                  : 'Native verification/recovery logs, actual paused state and restored SQL rows when accepted. Rejected cases contain no accepted restored rows.'}
+                  ? 'The full copy, the written-down changes, three lists of records and PostgreSQL’s own logs.'
+                  : 'PostgreSQL’s own logs and the records that came back, if the restore worked.'}
               </dd>
             </div>
           </dl>
           <details>
-            <summary>Structured native report</summary>
+            <summary>Full report</summary>
             <pre>{JSON.stringify(job.report, null, 2)}</pre>
           </details>
         </Dialog>

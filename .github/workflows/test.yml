@@ -23,8 +23,21 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m unittest discover -s tests -v
         working-directory: legacy
+      - run: node --test tests/rules.test.mjs
       - run: npm ci
       - run: npm run build
+  jars:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Wreck a real database four ways and compare
+        run: |
+          python -m jars.prove
+          git diff --exit-code jars/proof.json
   actual-postgres:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -66,6 +79,19 @@ jobs:
       - run: python -m pip install playwright==1.58.0
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/verify_browser.py
+      - name: TEMP pictures
+        if: always()
+        run: |
+          pip install pillow
+          python - <<'PY'
+          import base64, io
+          from PIL import Image
+          for n in ("captured-history", "restored-records", "new-capture", "mobile", "legacy"):
+              try: i = Image.open(f".runtime/browser-evidence/{n}.png").convert("RGB")
+              except Exception as e: print(e); continue
+              i = i.crop((0, 0, i.width, min(i.height, 1500)))
+              b = io.BytesIO(); i.save(b, "JPEG", quality=85); print("PIC", n, base64.b64encode(b.getvalue()).decode())
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

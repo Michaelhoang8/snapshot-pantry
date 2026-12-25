@@ -1,28 +1,28 @@
 @font-face {
-  font-family: 'Albert Sans';
-  src: url('/fonts/AlbertSans.ttf') format('truetype');
-  font-weight: 100 900;
+  font-family: Caprasimo;
+  src: url('/fonts/Caprasimo.woff2') format('woff2');
   font-display: swap;
 }
 @font-face {
-  font-family: 'Space Mono';
-  src: url('/fonts/SpaceMono-Regular.ttf') format('truetype');
+  font-family: Mulish;
+  src: url('/fonts/Mulish.woff2') format('woff2');
+  font-weight: 200 1000;
   font-display: swap;
 }
 :root {
-  color-scheme: dark;
-  --paper: #17131c;
-  --ink: #e9e0ee;
-  --muted: #b7aabd;
-  --line: #44374e;
-  --accent: #d0b0f1;
-  --panel: #211a28;
+  color-scheme: light;
+  --paper: #f3f8fd;
+  --ink: #14284b;
+  --muted: #43547a;
+  --line: #dcebf9;
+  --accent: #1c579b;
+  --panel: #f3f8fd;
 }
 html,
 body {
-  background: #17131c !important;
-  color: #e9e0ee !important;
-  font-family: 'Albert Sans', sans-serif !important;
+  background: #f3f8fd !important;
+  color: #14284b !important;
+  font-family: Mulish, sans-serif !important;
 }
 body {
   margin: 0;
@@ -30,14 +30,14 @@ body {
 .legacy-notice {
   grid-column: 1 / -1;
   padding: 12px 24px;
-  background: #30233a;
-  color: #ead9fb;
+  background: #dcebf9;
+  color: #1c579b;
   font-size: 14px;
-  font-family: 'Albert Sans', sans-serif;
+  font-family: Mulish, sans-serif;
 }
 .legacy-notice a,
 a {
-  color: #d8b7f4 !important;
+  color: #1c579b !important;
 }
 h1,
 h2,
@@ -47,12 +47,12 @@ button,
 input,
 select,
 textarea {
-  font-family: 'Albert Sans', sans-serif !important;
+  font-family: Mulish, sans-serif !important;
 }
 code,
 pre,
 .mono {
-  font-family: 'Space Mono', monospace !important;
+  font-family: ui-monospace, Consolas, monospace !important;
 }
 header,
 aside,
@@ -77,23 +77,23 @@ article,
 .empty,
 .dialog,
 dialog {
-  background-color: #1b1621 !important;
-  color: #e9e0ee !important;
-  border-color: #4e3c5b !important;
+  background-color: #f3f8fd !important;
+  color: #14284b !important;
+  border-color: #14284b !important;
 }
 button,
 input,
 select,
 textarea {
-  background: #2b2034 !important;
-  color: #f0e1fa !important;
-  border-color: #725284 !important;
+  background: #dcebf9 !important;
+  color: #14284b !important;
+  border-color: #14284b !important;
 }
 button[aria-selected='true'],
 button[aria-pressed='true'],
 .active,
 .selected {
-  background: #4a335a !important;
+  background: #14284b !important;
 }
 table,
 thead,
@@ -101,12 +101,12 @@ tbody,
 tr,
 th,
 td {
-  color: #e8dced !important;
+  color: #14284b !important;
   background-color: transparent !important;
-  border-color: #4d3d58 !important;
+  border-color: #14284b !important;
 }
 dialog::backdrop {
-  background: #08060bd9;
+  background: #ffffffd9;
 }
 label,
 p,
@@ -115,7 +115,7 @@ dt,
 .muted,
 .hint,
 .subtitle {
-  color: #c0b1cb !important;
+  color: #43547a !important;
 }
 main,
 section,
@@ -127,6 +127,6 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid #e5c5ff;
+  outline: 2px solid #1c579b;
   outline-offset: 3px;
 }

@@ -306,14 +306,13 @@ class Handler(BaseHTTPRequestHandler):
                     )
                 return self.reply(200, self.server.legacy.get(int(match[1])))
             if path.startswith("/fonts/") and path.rsplit("/", 1)[1] in (
-                "AlbertSans.ttf",
-                "SpaceMono-Regular.ttf",
-                "SpaceMono-Bold.ttf",
+                "Caprasimo.woff2",
+                "Mulish.woff2",
             ):
                 return self.reply(
                     200,
                     (ROOT / "web/fonts" / path.rsplit("/", 1)[1]).read_bytes(),
-                    "font/ttf",
+                    "font/woff2",
                 )
             if path == "/":
                 return self.reply(

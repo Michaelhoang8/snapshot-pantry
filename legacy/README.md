@@ -2,8 +2,6 @@
 
 A local file-snapshot store with content-addressed deduplication, immutable version manifests, integrity verification, snapshot comparison, and verified ZIP restoration.
 
-![Snapshot Pantry](docs/workbench.png)
-
 ## Interface
 
 The file-browser layout groups saved collections in the left navigation and keeps storage usage visible while scrolling. The main file table opens a selected snapshot; **Compare versions** switches to the manifest comparison. **New snapshot** opens a centered staging dialog, with local file selection, relative paths, and sample bundles. Saving closes the dialog and selects the new version. Narrow screens use a horizontally scrollable collection list and file table.

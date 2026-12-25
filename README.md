@@ -1,87 +1,27 @@
 # Snapshot Pantry
 
-A PostgreSQL recovery workbench built with React, TypeScript and Python. Capture a real physical base backup, retain archived WAL, then restore an isolated copy to a named point and compare every recovered record with its expected state.
+Your database just died. How much do you get back? That depends on what you were doing every night before it happened.
 
-The baseline is **11,489 real USGS catalog records from October 2026**. Local notes, a rolled-back transaction, bulk deletion and recovery faults are explicitly authored exercises. No database endpoint or cloud account is required.
+**[What's left in the pantry?](jars/)** has 31 jars, one for each day of real earthquakes in October 2026. Pick your backup habits, pick a disaster, and see which jars are still full.
 
-![Current native backup and named recovery timeline](docs/screenshots/portable-overview.jpg)
+![Changing backup habits and seeing which days of records survive](docs/images/jars.webp)
 
-## Recorded workflow
+Download [`jars/index.html`](jars/index.html) and open it. There's nothing to install.
 
-[Watch the actual hosted browser workflow (MP4, 21.60 seconds)](evidence/ci/46351924911/browser-workflow.mp4). Hosted Chromium creates a real PostgreSQL capture and restore, inspects a record, and checks the phone and preserved layouts. The [original WebM](evidence/ci/46351924911/browser-recording-and-native-downloads/browser-evidence/video/9489c4d318125c0b368c2a490c830b20.webm), [frame/timing verification](evidence/ci/46351924911/video-conversion.json), exact downloaded artifacts and [CI status](docs/CI.md) are retained. This is automated browser execution, separate from the local screenshots below.
+Two things people get wrong:
 
-## Actual browser screenshots
+- **A second live database isn't a backup.** It's great when a disk dies. When someone deletes everything by mistake, it copies the mistake right away.
+- **A copy you haven't tested might not open.** Then you're back to the one before it, if there is one.
 
-These are genuine local browser captures. The [capture manifest](docs/screenshots/manifest.json) records exact bytes, dimensions, source bindings and chronology; the [browser session](evidence/browser-session.json) records actual actions and downloads. Seven initial captures retain their original method before the [Linux permission follow-up](docs/LINUX-PERMISSIONS.md). Later captures use the corrected native method. The initial screenshots and their artifact receipts were not relabelled.
+Every answer on the page was tried on a real PostgreSQL database. It was filled with these records, wrecked four ways at three different times, and brought back with every mix of habits. All 384 results match.
 
-<details>
-<summary>Capture, restore and record inspection — initial recorded workflow</summary>
+## Try it on a real database
 
-Configure 250 authored working-copy deletions.
+The repo also has an app that makes a real PostgreSQL copy, deletes some records, and lets you go back to the moment right before. You can also damage a copy first and watch the restore fail safely.
 
-![Capture configuration](docs/screenshots/capture-configuration.jpg)
+![A restore that brought the deleted records back](docs/images/restored.jpg)
 
-Inspect the actual captured timeline and archived WAL.
-
-![Completed capture](docs/screenshots/capture-timeline.jpg)
-
-Restore the 250 removed records to the pre-deletion point.
-
-![Restored records](docs/screenshots/restored-rows.jpg)
-
-Compare actual membership and inspect source fields.
-
-![Paged record comparison](docs/screenshots/comparison-table.jpg)
-
-![Paired record inspector](docs/screenshots/record-comparison.jpg)
-
-Inspect the accepted native proof and original publisher attribution.
-
-![Native artifact receipt](docs/screenshots/native-artifacts.jpg)
-
-![Source and interpretation](docs/screenshots/source.jpg)
-
-</details>
-
-<details>
-<summary>Failure, recovery, cancellation and phone layout — current method</summary>
-
-This cancellation reached the claimed Python worker before PostgreSQL launched. Separate automated drills cancel actual active PostgreSQL work.
-
-![Pre-native cancellation](docs/screenshots/cancelled.jpg)
-
-Withhold a WAL segment in an isolated copy and observe native rejection.
-
-![Fault configuration](docs/screenshots/fault-configuration.jpg)
-
-![Missing WAL rejected](docs/screenshots/missing-wal.jpg)
-
-![Rejected recovery proof](docs/screenshots/rejection-detail.jpg)
-
-A subsequent actual browser restore recovers 20 records; its accepted manifest is visible in execution history.
-
-![Successful recovery history](docs/screenshots/execution-history.jpg)
-
-![Phone recovery layout](docs/screenshots/mobile.jpg)
-
-![Phone record inspector](docs/screenshots/mobile-record.jpg)
-
-</details>
-
-<details>
-<summary>Preserved file-snapshot workflow — authored sample files</summary>
-
-The separate legacy engine verifies three files and 65,609 bytes, then compares two authored sample versions. These are file snapshots, not PostgreSQL backup artifacts.
-
-![Legacy file verification](docs/screenshots/legacy-files.jpg)
-
-![Legacy version comparison](docs/screenshots/legacy-comparison.jpg)
-
-</details>
-
-## Try the workflow
-
-Requirements: Python 3.11+, Node 24+, and Docker with a Linux amd64 engine. Python application code uses the standard library. The pinned PostgreSQL image is acquired by the bootstrap script; it does not install a system database.
+You need Python 3.11 or newer, Node 24 or newer, and Docker.
 
 ```sh
 python scripts/bootstrap.py
@@ -91,44 +31,18 @@ python scripts/seed_demo.py --workspace .runtime/demo
 python -m pantry.server --workspace .runtime/demo --port 8924
 ```
 
-Open `http://127.0.0.1:8924`. The seed executes seven actual native cases; it does not copy canned results into the UI. Choose a captured history, select a named restore point, and use **Test restore**. **Inspect** opens a paired record comparison. **Receipt JSON** and **Evidence ZIP** export the accepted native proof.
+Then open <http://127.0.0.1:8924>. The fourth command makes one copy and six restores to look at, including three that fail on purpose.
 
-Each native job uses one serial container with a **768 MiB memory limit, 1.5 CPU limit, 128 PID limit, no network and no host database ports**. Working PostgreSQL files live in bounded tmpfs; accepted backup/WAL packages and receipts persist in the chosen workspace. Stop the server with Ctrl+C to clean up owned work. Existing workspaces and evidence are retained.
+Each job runs in its own container with no network. A restore only counts if every record matches what was there at that moment.
 
-## What is actually exercised
+<details>
+<summary>Good to know</summary>
 
-| Point or fault | Expected and verified result |
-|---|---|
-| Imported baseline | 11,489 original records; no local notes |
-| Before bulk deletion | 11,489 records; five authored notes; the separate seven-row deletion was rolled back |
-| After bulk deletion, seeded 100-row case | 11,389 records; the committed deletion is visible |
-| Corrupted backup copy | `pg_verifybackup` rejects modified `PG_VERSION` before startup |
-| Withheld target WAL segment | Recovery fails before its configured target; no restored rows are accepted |
-| Unrecorded target name | Native recovery fails after available WAL ends; no restored rows are accepted |
-| Cancellation or hard process loss | Owned container and CLI end; partial output remains unaccepted; restart reconciles durable state |
+- The page assumes you notice the problem right away. If a mistake sits for weeks, you need copies that go back that far.
+- In the tests, the second database and the list of changes were fully caught up. On a slow connection they can be a few seconds behind.
+- This is for learning and practice. It isn't a backup service.
+- Some of the records are quarry blasts and ice quakes, since the list has everything the sensors reported.
 
-Successful restores pause at the **exact recorded LSN** on timeline 1, compare every source field and local note, then promote to timeline 2. Named targets avoid ambiguous timestamp cutoffs. This is a local recovery experiment, not a managed backup service, high-availability deployment or power-loss certification.
+</details>
 
-## Retained evidence
-
-- [Seven native experiments and exact artifact packages](evidence/native-portable/index.json)
-- [Independent source review](evidence/source-review.json) and [acceptance/ownership review](evidence/ownership-review.json)
-- [Validation and reproduction commands](docs/VALIDATION.md)
-- [Actual browser artifact reconciliation](evidence/browser/portable-durable-binding.json) and [hosted CI definition](docs/CI.md)
-- [Architecture and recovery boundaries](docs/ARCHITECTURE.md)
-- [Runbook](docs/RUNBOOK.md) and [source/tool provenance](docs/SOURCES.md)
-
-The independent verifier imports no application modules. It re-reads the publisher CSV, checks every SQL snapshot, recomputes physical base-file SHA256 checksums, and checks native restore-point, transaction, cleanup and promotion receipts. It does not implement PostgreSQL's WAL decoder; actual replay is performed by PostgreSQL.
-
-```sh
-python -m unittest discover -s tests -v
-python scripts/verify_recovery.py --artifact evidence/native-portable/before_bulk_delete-none.zip --capture evidence/native-portable/capture.zip --receipt evidence/native-portable/before_bulk_delete-none.json
-python scripts/qualify_native.py --workspace .runtime/new-lifecycle-drill
-npm run build
-```
-
-## Data and preserved implementation
-
-Source: **U.S. Geological Survey, ComCat/FDSN Event Web Service**. The [frozen CSV](sources/usgs-2026-10.csv) preserves every original field, contributor code, null-like empty value and negative magnitude/depth. The six returned event types are retained; not every record is an earthquake. [Attribution and terms](docs/SOURCES.md) explain the public-domain policy and third-party exceptions.
-
-The original content-addressed file-snapshot engine, UI and tests remain under [legacy](legacy/README.md), served at `/legacy/` with an accessible dark theme. It is a separate file-snapshot exercise, not PostgreSQL recovery.
+More: [how it works](docs/ARCHITECTURE.md), [running it](docs/RUNBOOK.md), [what was tested](docs/VALIDATION.md), [sources and licences](docs/SOURCES.md). An older app for copies of files is in [legacy](legacy/README.md). Earthquake records are from the U.S. Geological Survey.

@@ -88,63 +88,63 @@ def main():
             ),
         )
         page.goto(url, wait_until="networkidle")
-        page.get_by_role("button", name="New capture", exact=True).click()
+        page.get_by_role("button", name="Make a copy", exact=True).click()
         dialog = page.get_by_role(
-            "dialog", name="Capture a recovery history", exact=True
+            "dialog", name="Make a copy", exact=True
         )
-        dialog.get_by_role("textbox", name="Study title", exact=True).fill(
-            "Hosted capture / 20 authored deletions"
+        dialog.get_by_role("textbox", name="Name", exact=True).fill(
+            "October earthquakes"
         )
         dialog.get_by_role(
-            "combobox", name="Authored bulk deletion", exact=True
+            "combobox", name="How many records get deleted", exact=True
         ).select_option("20")
         page.screenshot(path=str(OUTPUT / "new-capture.png"))
-        dialog.get_by_role("button", name="Start native capture", exact=True).click()
+        dialog.get_by_role("button", name="Make the copy", exact=True).click()
         expect(page.get_by_role("heading", level=1)).to_have_text(
-            "Hosted capture / 20 authored deletions"
+            "October earthquakes"
         )
         expect(page.locator(".study-status .status")).to_have_text(
-            "Verified", timeout=150000
+            "Worked", timeout=150000
         )
-        inspect = page.get_by_role("button", name=re.compile("^Inspect event ")).first
+        inspect = page.get_by_role("button", name=re.compile("^Look at ")).first
         expect(inspect).to_be_visible()
         page.screenshot(path=str(OUTPUT / "captured-history.png"), full_page=True)
         with page.expect_download() as download:
-            page.get_by_role("link", name="Evidence ZIP", exact=True).click()
+            page.get_by_role("link", name="Everything as a ZIP", exact=True).click()
         capture_zip = OUTPUT / "capture.zip"
         download.value.save_as(capture_zip)
-        page.get_by_role("button", name="Test restore", exact=True).click()
+        page.get_by_role("button", name="Try restoring", exact=True).click()
         dialog = page.get_by_role(
-            "dialog", name="Test a named restore point", exact=True
+            "dialog", name="Try restoring", exact=True
         )
-        dialog.get_by_role("textbox", name="Study title", exact=True).fill(
-            "Hosted restore / before deletion"
+        dialog.get_by_role("textbox", name="Name", exact=True).fill(
+            "Practice restore"
         )
         dialog.get_by_role(
-            "combobox", name="Named restore point", exact=True
+            "combobox", name="Go back to", exact=True
         ).select_option("before_bulk_delete")
-        dialog.get_by_role("combobox", name="Isolated fault", exact=True).select_option(
+        dialog.get_by_role("combobox", name="What goes wrong", exact=True).select_option(
             "none"
         )
-        dialog.get_by_role("button", name="Start native restore", exact=True).click()
+        dialog.get_by_role("button", name="Start the restore", exact=True).click()
         expect(page.get_by_role("heading", level=1)).to_have_text(
-            "Hosted restore / before deletion"
+            "Practice restore"
         )
         expect(page.locator(".study-status .status")).to_have_text(
-            "Verified", timeout=150000
+            "Worked", timeout=150000
         )
-        expect(page.locator(".restore-proof")).to_contain_text("20 rows recovered")
+        expect(page.locator(".restore-proof")).to_contain_text("records came back")
         page.screenshot(path=str(OUTPUT / "restored-records.png"), full_page=True)
         inspect.click()
         expect(
-            page.get_by_role("dialog", name=re.compile("^Record comparison"))
+            page.get_by_role("dialog", name=re.compile("^Record "))
         ).to_be_visible()
         page.screenshot(path=str(OUTPUT / "record-comparison.png"))
         page.keyboard.press("Escape")
         expect(inspect).to_be_focused()
         for label, name in (
-            ("Receipt JSON", "restore.json"),
-            ("Evidence ZIP", "restore.zip"),
+            ("Summary file", "restore.json"),
+            ("Everything as a ZIP", "restore.zip"),
         ):
             with page.expect_download() as download:
                 page.get_by_role("link", name=label, exact=True).click()
@@ -152,9 +152,9 @@ def main():
         result["independent_download_verification"] = verify(
             OUTPUT / "restore.zip", capture_zip, receipt=OUTPUT / "restore.json"
         )
-        page.get_by_role("button", name="Source & scope", exact=True).click()
+        page.get_by_role("button", name="About the data", exact=True).click()
         expect(
-            page.get_by_role("dialog", name="Source & interpretation", exact=True)
+            page.get_by_role("dialog", name="About the data", exact=True)
         ).to_contain_text("11,212")
         page.screenshot(path=str(OUTPUT / "source.png"))
         page.keyboard.press("Escape")
@@ -166,7 +166,7 @@ def main():
         ), "Mobile page overflows"
         page.screenshot(path=str(OUTPUT / "mobile.png"), full_page=True)
         inspect.click()
-        comparison = page.get_by_role("dialog", name=re.compile("^Record comparison"))
+        comparison = page.get_by_role("dialog", name=re.compile("^Record "))
         expect(comparison).to_be_visible()
         assert comparison.evaluate(
             "element => element.scrollWidth <= element.clientWidth"
@@ -176,7 +176,7 @@ def main():
         page.set_viewport_size({"width": 1440, "height": 1000})
         page.goto(url + "/legacy/", wait_until="networkidle")
         expect(page.locator(".legacy-notice")).to_contain_text(
-            "Preserved local file-snapshot exercise"
+            "This one keeps copies of files"
         )
         assert page.locator("main").evaluate(
             "element => element.getBoundingClientRect().width > 700"

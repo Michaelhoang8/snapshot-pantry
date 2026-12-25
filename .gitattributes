@@ -11,3 +11,8 @@ sources/*.csv -text -whitespace
 sources/*COPYRIGHT.txt -text -whitespace
 web/fonts/*OFL.txt -text -whitespace
 evidence/** -text -whitespace
+
+*.woff2 -text
+jars/page/*OFL.txt -text -whitespace
+web/fonts/*OFL.txt -text -whitespace
+jars/index.html text eol=lf

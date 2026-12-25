@@ -24,7 +24,7 @@ def asset(name):
         )
         text = text.replace(
             "<body>",
-            '<body><div class="legacy-notice">Preserved local file-snapshot exercise · <a href="/">PostgreSQL recovery workbench</a></div>',
+            '<body><div class="legacy-notice">This one keeps copies of files, not databases. <a href="/">Back to the database</a></div>',
         )
         return text.encode()
     if name == "app.js":

@@ -28,6 +28,6 @@ Primary implementation references: [continuous archiving](https://www.postgresql
 
 ## Frontend and preserved work
 
-Albert Sans and Space Mono are bundled locally under their exact SIL Open Font Licence notices. The [font manifest](../web/fonts/manifest.json) records source URLs, Google Fonts revision and hashes. React, TypeScript and Vite versions are pinned in package-lock.json; their upstream licences remain applicable. No runtime font CDN is used.
+Caprasimo and Mulish are bundled under the SIL Open Font License, with the licence files beside them. React, TypeScript and Vite versions are pinned in package-lock.json.
 
-The original file-snapshot engine is preserved under `legacy/`, including its source and tests. Its screenshot history, if referenced from the preserved README, documents that earlier implementation rather than the PostgreSQL workbench.
+The original file-snapshot engine is preserved under `legacy/`, including its source and tests.

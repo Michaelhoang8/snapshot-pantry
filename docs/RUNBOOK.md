@@ -26,7 +26,7 @@ Stop with Ctrl+C and wait for owned cleanup. Never delete a workspace while its 
 
 On restart, a valid accepted directory whose SQLite receipt was interrupted is reconciled. A previously running job without accepted output becomes interrupted. Start a new job with a new request key; completed idempotent retries return the original ID. Partial output remains in `staging/` for inspection and is not downloadable as accepted proof.
 
-The accepted capture ZIP contains the physical base backup and archived WAL. These are local portfolio artifacts with public data, not an operational backup policy. Keep independent copies if you want to preserve them. The laboratory uses tmpfs for working database files; the retained host package is the input to later isolated restores.
+The accepted capture ZIP contains the physical base backup and archived WAL. They hold public data and are for practice. Keep independent copies if you want to preserve them. The laboratory uses tmpfs for working database files; the retained host package is the input to later isolated restores.
 
 If Docker is unavailable, the API returns a structured service-unavailable response and does not admit a job. If native cleanup cannot be confirmed, inspect the retained `native-cleanup.json` and the exact container name/token in the staging receipt. Remove only the documented owned container after checking its `app.snapshot-pantry.owner` label. Do not run global prune commands.
 
